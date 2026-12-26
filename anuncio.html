@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sistema Órbita: 47 agentes de IA para tu página, tus anuncios y tus guiones</title>
+<meta name="description" content="Escribes un mensaje y 47 agentes de IA preparan tu página, tus anuncios y tus guiones, dentro de tu Claude o ChatGPT.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://promptsdeias.online/">
+<meta property="og:title" content="Un mensaje y 47 agentes de IA preparan tu página, tus anuncios y tus guiones">
+<meta property="og:description" content="Desde US$ 0.55 al día, menos que un refresco. Con 7 días de garantía.">
+<meta property="og:image" content="https://promptsdeias.online/sol/og-1.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FFE07A">
+<link rel="preload" href="/sol/bc7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/sol/m0-1.avif" as="image" type="image/avif" media="not all and (min-width:760px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" href="/sol/d0-1.avif" as="image" type="image/avif" media="(min-width:760px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<style>
+@font-face{font-family:BC;src:url(/sol/bc7.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(/sol/b4.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/sol/b6.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:BCf;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:76%;ascent-override:118%;descent-override:26%}
+:root{--tinta:#080C2E;--noche:#0F1658;--fondo:#080C2E;--sol:#FFC72E;--claro:#EAF0FF;--mut:#BAC4EA;--crema:#FFF6DC;--linea:rgba(186,196,234,.28);--lado:20px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Barlow,system-ui,sans-serif;color:var(--claro);background:var(--fondo);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:BC,BCf,sans-serif;font-weight:700;line-height:.94}
+b,strong{font-weight:600}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+.sol :focus-visible{outline-color:var(--tinta)}
+.muelle :focus-visible{outline-color:#fff}
+
+/* primera pantalla */
+.sol{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;color:var(--tinta);background:radial-gradient(95% 62% at 72% 56%,#FFF3B0 0,#FFDC5C 34%,#FFC52C 68%,#FFB11F 100%)}
+.sol::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 4deg at 72% 56%,rgba(255,255,255,.26) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(90% 60% at 72% 56%,#000 20%,transparent 100%);mask:radial-gradient(90% 60% at 72% 56%,#000 20%,transparent 100%);pointer-events:none}
+.sol>*{position:relative}
+.tapa{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 var(--lado);z-index:4}
+.logo{display:flex;align-items:center;gap:9px;font:700 23px/1 BC,BCf,sans-serif;text-decoration:none}
+.logo i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 32%,#5D6BF0,#1B2690 48%,#080C2E);box-shadow:0 0 0 2.5px #FFE07A,0 0 0 4.5px var(--tinta)}
+.tapa a:last-child{font-weight:600;font-size:17px;padding:12px 0 12px 20px;text-underline-offset:4px;text-decoration-thickness:2px}
+.medio{--fs:min(11.8vw,7.7vh);--fs:min(11.8vw,7.7svh);flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding-top:calc(var(--fs)*3 + 4px)}
+h1{position:absolute;z-index:2;left:var(--lado);top:2px;font-size:var(--fs);line-height:.93;letter-spacing:-.008em}
+h1 span{display:block;white-space:nowrap}
+.esc{position:relative;display:block;-webkit-tap-highlight-color:transparent}
+.esc img{width:100%;height:auto;aspect-ratio:1170/915}
+.esc .cuadro{position:absolute;inset:0;visibility:hidden}
+.esc[data-k="1"] .q1,.esc[data-k="2"] .q2{visibility:visible}
+.esc[data-k="1"] .q0,.esc[data-k="2"] .q0{visibility:hidden}
+.muelle{position:sticky!important;bottom:0;z-index:3;margin-top:-1px;padding:12px var(--lado) max(12px,env(safe-area-inset-bottom));color:var(--claro);background:var(--noche)}
+.precio{display:flex;align-items:center;gap:min(14px,2.8vw)}
+.precio .d{font-size:min(46px,10.4vw);color:var(--sol);white-space:nowrap;letter-spacing:-.01em}
+.precio p{font-size:min(15.5px,3.86vw);line-height:1.3}
+.precio p b{display:block;font-size:min(16.5px,4.02vw)}
+.boton{display:block;width:100%;border:0;border-radius:14px;padding:14px 18px 16px;font:700 27px/1.05 BC,BCf,sans-serif;text-align:center;text-decoration:none;color:var(--tinta);background:var(--sol);box-shadow:0 5px 0 #C37D00;transition:transform .08s,box-shadow .08s}
+.boton:active{transform:translateY(4px);box-shadow:0 1px 0 #C37D00}
+.muelle .boton{margin:11px 0 14px}
+.seguro{font-size:14.5px;line-height:1.3;text-align:center;color:var(--mut)}
+
+/* secciones */
+section{padding:56px var(--lado)}
+.ancho{max-width:1120px;margin:0 auto}
+h2{font-size:clamp(38px,10.4vw,64px);letter-spacing:-.005em}
+.baja{color:var(--mut);max-width:58ch;margin-top:12px}
+
+.pide{background:linear-gradient(var(--noche),var(--fondo) 85%);padding-top:44px}
+.globo{width:fit-content;max-width:100%;margin:20px 0 0 auto;padding:15px 19px 17px;border-radius:24px 24px 5px 24px;color:var(--tinta);background:var(--sol);font:700 min(28px,7.1vw)/1.04 BC,BCf,sans-serif;text-wrap:balance}
+.temas{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;margin:14px 0 30px}
+.temas span{width:100%;text-align:right;font-size:15px;color:var(--mut)}
+.temas button{min-height:44px;padding:0 17px;border:1.5px solid var(--linea);border-radius:22px;background:none;font-weight:600;font-size:16px}
+.temas button[aria-pressed=true]{color:var(--tinta);background:var(--claro);border-color:var(--claro)}
+.entregas{display:grid;gap:34px;margin-top:22px}
+.entregas figcaption{font:700 27px/1 BC,BCf,sans-serif;margin-bottom:12px}
+.entregas img{width:100%;object-fit:cover}
+.tel,.post,.hoja{color:var(--tinta);overflow:hidden}
+.tel{width:min(272px,78vw);border:7px solid #05071F;border-radius:32px;background:#fff;box-shadow:0 0 0 1.5px #4A56A8}
+.tel img{height:158px}
+.tel div{padding:16px 16px 18px}
+.tel .d{font-size:29px;line-height:.98}
+.tel p{font-size:15px;line-height:1.38;margin:8px 0 14px;color:#3A4068}
+.tel .bt{display:block;border-radius:10px;padding:12px;text-align:center;font-weight:600;font-size:15.5px;color:#fff;background:#0B7A43}
+.anu{justify-self:end}
+.post{width:min(320px,86vw);border-radius:12px;background:#fff}
+.post>div:first-child{display:grid;grid-template-columns:38px 1fr;column-gap:10px;align-items:center;padding:12px 14px 8px;font-size:15px;line-height:1.2}
+.post i{grid-row:span 2;width:38px;height:38px;border-radius:50%;color:#fff;background:#D4291A;font:700 22px/36px BC,BCf,sans-serif;text-align:center}
+.post small{font-size:13px;color:#5A6086}
+.post p{padding:0 14px 12px;font-size:15.5px;line-height:1.4}
+.post img{height:216px}
+.pie{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;background:#EEF1FA;font-size:14px;color:#3A4068}
+.pie b{border-radius:8px;padding:9px 13px;color:var(--tinta);background:#D3DAF0}
+.hoja{width:min(340px,100%);padding:20px 20px 22px;border-radius:3px;background:var(--crema);background-image:repeating-linear-gradient(transparent 0 27px,rgba(15,22,88,.09) 27px 28px);transform:rotate(-1.2deg)}
+.hoja .d{font-size:25px}
+.hoja dl{display:grid;grid-template-columns:62px 1fr;gap:10px 10px;margin-top:14px;font-size:15.5px;line-height:1.4}
+.hoja dt{font-weight:600;color:#B3261A;white-space:nowrap}
+.nota{margin-top:34px;font-size:15px;color:var(--mut);max-width:62ch}
+
+.quienes{padding-top:28px}
+.oficios{margin-top:22px;border-top:1px solid var(--linea)}
+.oficios details{border-bottom:1px solid var(--linea)}
+.oficios summary{display:grid;grid-template-columns:68px 1fr 22px;column-gap:14px;align-items:center;padding:12px 0;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.oficios img{width:68px;height:78px;grid-row:span 2}
+.oficios h3{align-self:end}
+.oficios .mas{grid-area:1/3/span 2;align-self:center}
+.oficios h3{font-size:27px;line-height:1}
+.oficios h3 span{color:var(--sol)}
+.oficios .que{grid-column:2;align-self:start;font-size:15.5px;line-height:1.36;color:var(--mut);margin-top:5px}
+.mas{position:relative;width:18px;height:18px}
+.mas::before,.mas::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2.5px;border-radius:2px;background:var(--sol);transition:transform .16s}
+.mas::after{transform:rotate(90deg)}
+[open]>summary .mas::after{transform:none}
+.oficios ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 18px 82px}
+.oficios li{padding:5px 11px;border-radius:8px;font-size:15px;line-height:1.3;background:rgba(186,196,234,.14)}
+
+.per{display:flex;margin:22px 0 18px;padding:4px;border-radius:14px;background:#161D63}
+.per button{flex:1;min-height:46px;border:0;border-radius:11px;background:none;font-weight:600;font-size:16px;white-space:nowrap}
+.per button[aria-pressed=true]{color:var(--tinta);background:var(--claro)}
+.planes{display:grid;gap:18px}
+.plan{min-width:0;padding:24px 22px 26px;border-radius:22px}
+.plan h3{font-size:34px}
+.plan h3+p{font-size:17px;font-weight:600}
+.cifra{font:700 min(58px,14.6vw)/.95 BC,BCf,sans-serif;margin-top:16px;letter-spacing:-.01em;white-space:nowrap}
+.cifra small{font-size:min(25px,6.4vw);letter-spacing:0}
+.dia{font-size:18px;font-weight:600;margin-top:4px;min-height:1.5em}
+.tras{font-size:15px;line-height:1.4;margin-top:6px}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px}
+.plan li{position:relative;padding-left:27px;font-size:16.5px;line-height:1.38}
+.plan li::before{content:"";position:absolute;left:3px;top:4px;width:8px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.pre{color:var(--tinta);background:linear-gradient(165deg,#FFE27A,#FFC72E 55%,#FFB321)}
+.pre .boton{color:var(--sol);background:var(--tinta);box-shadow:0 5px 0 #B77400}
+.pre .boton:active{box-shadow:0 1px 0 #B77400}
+.pre :focus-visible{outline-color:var(--tinta)}
+.std{border:1.5px solid var(--linea);background:#0D1346}
+.std .tras,.std .dia{color:var(--mut)}
+.std .boton{color:var(--claro);background:#25307F;box-shadow:0 5px 0 #161D5C}
+
+.dudas details{border-bottom:1px solid var(--linea)}
+.dudas summary{display:grid;grid-template-columns:1fr 22px;gap:14px;align-items:center;padding:17px 0;list-style:none;cursor:pointer;font-weight:600;font-size:18px;line-height:1.3}
+.dudas details p{padding:0 36px 19px 0;color:var(--mut);max-width:66ch}
+.dudas .lista{margin-top:16px;border-top:1px solid var(--linea)}
+footer{padding:26px var(--lado) 120px;font-size:15px;color:var(--mut);border-top:1px solid var(--linea)}
+footer .ancho{display:flex;flex-wrap:wrap;gap:6px 26px}
+footer a{padding:9px 0}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:14px;padding:10px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--noche);border-top:1px solid var(--linea);transform:translateY(110%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+.barra.ver{transform:none;visibility:visible;transition:transform .22s}
+.barra p{font-size:14px;line-height:1.2;white-space:nowrap;color:var(--mut)}
+.barra p .d{display:block;font-size:25px;color:var(--sol)}
+.barra .boton{font-size:23px;padding:11px 10px 13px}
+
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+ :root{--lado:5vw}
+ .sol{display:block;min-height:max(100vh,520px);min-height:max(100svh,520px);overflow:hidden;background:radial-gradient(56% 78% at 70% 58%,#FFF3B0 0,#FFDC5C 36%,#FFC52C 70%,#FFB423 100%)}
+ .sol::before{background:repeating-conic-gradient(from 4deg at 70% 56%,rgba(255,255,255,.26) 0 6deg,transparent 6deg 15deg);-webkit-mask:radial-gradient(52% 80% at 70% 56%,#000 25%,transparent 100%);mask:radial-gradient(52% 80% at 70% 56%,#000 25%,transparent 100%)}
+ .tapa{height:min(84px,11svh)}
+ .tapa a:last-child{font-size:20px}
+ .logo{font-size:max(28px,1.9vw)}
+ .medio{--fs:min(5.05vw,10.4svh);position:static;display:block;padding:0}
+ h1{position:relative;left:auto;top:auto;margin:1.4svh 0 0 var(--lado)}
+ .esc{position:absolute;right:0;bottom:-1px}
+ .esc img{width:auto;max-width:none;height:min(93svh,48.62vw);aspect-ratio:2400/1167}
+ .muelle{position:relative!important;width:min(35.6vw,760px);margin:min(3.4svh,30px) 0 0 var(--lado);padding:0 0 26px;color:var(--tinta);background:none}
+ .precio .d{font-size:min(5vw,9svh);color:inherit}
+ .precio p{font-size:clamp(13px,1.35vw,30px)}
+ .precio p b{font-size:clamp(14px,1.5vw,33px)}
+ .muelle .boton{font-size:clamp(23px,2.4vw,54px);margin:min(2.6svh,22px) 0 min(2.6svh,20px);color:var(--sol);background:var(--tinta);box-shadow:0 6px 0 #C37D00}
+ .muelle :focus-visible{outline-color:var(--tinta)}
+ .seguro{text-align:left;font-size:clamp(14px,1.25vw,26px);color:inherit}
+ section{padding-top:92px;padding-bottom:92px}
+ .ancho{max-width:1296px;margin:0}
+ .globo{margin-left:0;border-radius:26px 26px 26px 5px;font-size:44px;padding:20px 28px 23px}
+ .temas{justify-content:flex-start;margin-bottom:54px}
+ .temas span{width:auto;text-align:left;margin-right:6px}
+ .entregas{grid-template-columns:1fr 1fr;gap:36px 5%;align-items:start}
+ .anu{justify-self:start}
+ .hoja{margin-top:4px}
+ .quienes{padding-top:20px}
+ .oficios{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:start}
+ .per{width:440px}
+ .planes{grid-template-columns:1.12fr 1fr;align-items:start;gap:26px}
+ .plan{padding:34px 34px 38px}
+ .dudas .ancho{display:grid;grid-template-columns:.7fr 1fr;gap:6%}
+ .dudas .lista{margin-top:0}
+ footer{padding-bottom:40px}
+ .barra{display:none}
+}
+@media (min-width:1000px) and (min-aspect-ratio:1/1){.entregas{grid-template-columns:auto 1fr 1fr;gap:30px 5%}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="top">
+<div class="sol">
+  <div class="tapa"><a class="logo" href="#top"><i></i>Órbita</a><a href="#planes">Planes</a></div>
+  <div class="medio">
+    <h1><span>Un mensaje y 47 </span><span>agentes de IA </span><span>preparan tu página, </span><span>tus anuncios </span><span>y tus guiones</span></h1>
+    <div class="esc" id="esc" data-k="0">
+      <picture class="q0">
+        <source media="(min-width:760px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="/sol/d0-1.avif">
+        <source media="(min-width:760px) and (min-aspect-ratio:1/1)" type="image/webp" srcset="/sol/d0-1.webp">
+        <source type="image/avif" srcset="/sol/m0-1.avif">
+        <img id="esc0" src="/sol/m0-1.webp" width="1170" height="915" fetchpriority="high" alt="Pablito, un chef de plastilina, levanta una lata de refresco detrás de 47 ayudantes con sombreros de colores">
+      </picture>
+    </div>
+  </div>
+  <div class="muelle">
+    <div class="precio"><span class="d">US$ 0.55</span><p><b>al día, menos que un refresco</b>US$ 199.90 al año, un solo pago</p></div>
+    <a class="boton js-ver" href="#planes">Quiero mis 47 agentes</a>
+    <p class="seguro">Compra segura por Hotmart, con 7 días de garantía</p>
+  </div>
+</div>
+
+<section class="pide" id="ejemplo"><div class="ancho">
+  <h2>Mandas un mensaje así</h2>
+  <p class="globo" id="msg" aria-live="polite">Quiero vender mis empanadas</p>
+  <div class="temas" role="group" aria-label="Ver otro ejemplo"><span>¿Tú qué vendes?</span><button type="button" aria-pressed="true">Comida</button><button type="button" aria-pressed="false">Un curso</button><button type="button" aria-pressed="false">Un ebook</button></div>
+  <h2>y el equipo te trae esto</h2>
+  <div class="entregas" id="ent">
+    <figure><figcaption>Tu página</figcaption>
+      <div class="tel"><img data-f src="/sol/e0-1.webp" width="460" height="460" loading="lazy" alt="Empanadas de plastilina en un plato"><div><p class="d" style="color:var(--tinta);margin:0" data-e="t">Empanadas recién hechas, hoy en tu puerta</p><p data-e="s">Carne, pollo o queso. Elige y pide por WhatsApp.</p><span class="bt" data-e="b">Pedir por WhatsApp</span></div></div>
+    </figure>
+    <figure class="anu"><figcaption>Tus anuncios</figcaption>
+      <div class="post"><div><i>T</i><b>Tu negocio</b><small>Publicidad</small></div><p data-e="a">¿Antojo de empanadas? Las horneamos hoy y te llegan calientes. Escríbenos y separa las tuyas.</p><img data-f src="/sol/e0-1.webp" width="460" height="460" loading="lazy" alt=""><div class="pie"><span>tunegocio.com</span><b data-e="c">Enviar mensaje</b></div></div>
+    </figure>
+    <figure><figcaption>Tus guiones</figcaption>
+      <div class="hoja"><p class="d">Video de 20 segundos</p><dl><dt>0–3 s</dt><dd data-e="g1">Parte una empanada frente a la cámara: «¿Escuchas ese crujido?»</dd><dt>3–12 s</dt><dd data-e="g2">Enseña el relleno y di cuánto cuesta la docena.</dd><dt>12–20 s</dt><dd data-e="g3">Cierra con: «Comenta EMPANADA y te paso el menú».</dd></dl></div>
+    </figure>
+  </div>
+  <p class="nota">Ejemplo ilustrativo. Recibes los textos, la estructura de la página y los guiones para revisar; las fotos las pones tú. Nada se publica ni se gasta sin tu confirmación. Funciona en la app y dentro de tu Claude o ChatGPT.</p>
+</div></section>
+
+<section class="quienes" id="equipo"><div class="ancho">
+  <h2>¿Quiénes son los 47?</h2>
+  <p class="baja">El sombrero dice el oficio. Toca un grupo y mira quiénes trabajan en él.</p>
+  <div class="oficios">
+    <details><summary><img src="/sol/a-m-1.webp" width="200" height="230" loading="lazy" alt=""><h3><span>12</span> de marketing</h3><span class="que">Estudian a tu público y dicen qué anuncio pausar o escalar.</span><i class="mas"></i></summary><ul><li>Gestor de tráfico</li><li>Marketing</li><li>Analista de nicho y público</li><li>Investigación de mercado</li><li>Espía de videos virales</li><li>Viralizador</li><li>Calendario de contenido</li><li>Social media</li><li>Influencer digital</li><li>Branding</li><li>Medición</li><li>Director de crecimiento</li></ul></details>
+    <details><summary><img src="/sol/a-g-1.webp" width="200" height="230" loading="lazy" alt=""><h3><span>10</span> de gestión</h3><span class="que">Ordenan prioridades, tareas, plazos y tu agenda.</span><i class="mas"></i></summary><ul><li>Gestor general</li><li>Gestor</li><li>Gerente de proyectos</li><li>Gestor de tareas</li><li>Gestión de equipo</li><li>Analista de personas</li><li>Asistente personal</li><li>Negocio</li><li>Consejero</li><li>Oráculo, la memoria de la red</li></ul></details>
+    <details><summary><img src="/sol/a-v-1.webp" width="200" height="230" loading="lazy" alt=""><h3><span>7</span> de ventas</h3><span class="que">Buscan por qué no se cierra el pago y escriben a quien no compró.</span><i class="mas"></i></summary><ul><li>Analista de checkout y oferta</li><li>Recuperador de ventas</li><li>Closer de mensajes</li><li>Mensajero</li><li>Atención al cliente</li><li>Analista de ventas</li><li>Ventas</li></ul></details>
+    <details><summary><img src="/sol/a-c-1.webp" width="200" height="230" loading="lazy" alt=""><h3><span>7</span> de creación</h3><span class="que">Escriben textos, guiones y variaciones de anuncio, y definen el diseño.</span><i class="mas"></i></summary><ul><li>Fábrica de creativos</li><li>Guionista</li><li>Redactor</li><li>Diseñador</li><li>Diseñador web</li><li>Arquitecto 3D</li><li>Revisor</li></ul></details>
+    <details><summary><img src="/sol/a-t-1.webp" width="200" height="230" loading="lazy" alt=""><h3><span>7</span> de tecnología</h3><span class="que">Arman la estructura de tu página y automatizan lo repetitivo.</span><i class="mas"></i></summary><ul><li>Arquitecto de sitios</li><li>Arquitecto web</li><li>Dev</li><li>Ingeniero de software</li><li>Automatizador</li><li>Seguridad</li><li>Maestro de skills</li></ul></details>
+    <details><summary><img src="/sol/a-f-1.webp" width="200" height="230" loading="lazy" alt=""><h3><span>4</span> de finanzas y legal</h3><span class="que">Revisan números, caja, impuestos y contratos. No reemplazan a un contador ni a un abogado.</span><i class="mas"></i></summary><ul><li>Contador</li><li>Tesorero</li><li>Auditor</li><li>Abogado</li></ul></details>
+  </div>
+</div></section>
+
+<section id="planes" style="padding-top:36px"><div class="ancho">
+  <h2>Elige cómo pagas</h2>
+  <div class="per" role="group" aria-label="Forma de pago"><button type="button" data-p="m" aria-pressed="false">Mensual</button><button type="button" data-p="a" aria-pressed="true">Anual</button><button type="button" data-p="v" aria-pressed="false">De por vida</button></div>
+  <div class="planes">
+    <div class="plan pre">
+      <h3>Premium</h3><p>Los 47 agentes</p>
+      <p class="cifra" id="n2">US$ 199.90<small> al año</small></p>
+      <p class="dia" id="d2">US$ 0.55 al día, en un solo pago</p>
+      <p class="tras" id="t2">Ahorras US$ 158.90 frente a 12 meses. Precio para los primeros 100 clientes; después, US$ 250 al año.</p>
+      <ul><li>Misiones en la app y dentro de Claude y ChatGPT</li><li>El Mundo: tus anuncios por país</li><li>Kit Premium: 8 prompts para productos de precio bajo y páginas inmersivas</li><li>9 sitios donde ofrecer tus servicios y 3 guiones para negocios de tu región</li><li>Soporte prioritario por WhatsApp</li><li>4 bonos: 6 páginas web para adaptar, guía de 7 pasos con 12 prompts, plugin para Claude y Orquestador de IAs</li><li id="uno">Configuración 1 a 1 de 30 minutos</li></ul>
+      <a class="boton js-buy" id="b2" data-plan="pre_a" href="https://pay.hotmart.com/E109014565S?off=t20l6h00">Quiero el Premium</a>
+    </div>
+    <div class="plan std">
+      <h3>Standard</h3><p>20 agentes de ventas, anuncios y contenido</p>
+      <p class="cifra" id="n1">US$ 119.90<small> al año</small></p>
+      <p class="dia" id="d1">US$ 0.33 al día, en un solo pago</p>
+      <p class="tras" id="t1">Ahorras US$ 118.90 frente a 12 meses. Precio para los primeros 100 clientes; después, US$ 159 al año.</p>
+      <ul><li>Misiones en la app y dentro de Claude y ChatGPT</li><li>El Mundo: tus anuncios por país</li><li>4 bonos: 6 páginas web para adaptar, guía de 7 pasos con 12 prompts, plugin para Claude y Orquestador de IAs</li></ul>
+      <a class="boton js-buy" id="b1" data-plan="std_a" href="https://pay.hotmart.com/E109014565S?off=fhb81ckl">Quiero el Standard</a>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:20px">Pagas en tu moneda local por Hotmart. Según tu país, el checkout puede sumar impuestos. Tienes 7 días para pedir el reembolso.</p>
+</div></section>
+
+<section class="dudas" style="padding-top:24px"><div class="ancho">
+  <h2>Antes de comprar</h2>
+  <div class="lista">
+    <details><summary>¿Necesito saber programar?<i class="mas"></i></summary><p>No. Escribes la misión como le hablarías a una persona y los agentes devuelven el trabajo en texto.</p></details>
+    <details><summary>¿Tengo que pagar una IA aparte?<i class="mas"></i></summary><p>Dentro de Claude, Órbita usa tu plan de Claude. En la app conectas la IA que prefieras con tu clave; Gemini tiene una opción gratuita para empezar.</p></details>
+    <details><summary>¿Los agentes publican o gastan dinero solos?<i class="mas"></i></summary><p>No. Preparan borradores y propuestas. Enviar, publicar o comprar siempre necesita tu confirmación.</p></details>
+    <details><summary>¿Me garantizan ventas?<i class="mas"></i></summary><p>No. Órbita prepara el trabajo; los resultados dependen de tu oferta y de tu mercado.</p></details>
+    <details><summary>¿Qué pasa después de pagar?<i class="mas"></i></summary><p>Entras a la app con el correo de tu compra, cuentas tu negocio una sola vez y lanzas tu primera misión.</p></details>
+    <details><summary>¿Y si no es para mí?<i class="mas"></i></summary><p>Pides el reembolso por Hotmart dentro de los primeros 7 días y te devuelven el dinero. También cancelas desde tu cuenta de Hotmart cuando quieras.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="ancho"><a id="completa" href="/">Ver la página completa</a><a href="mailto:ulissesalan1010@gmail.com">ulissesalan1010@gmail.com</a><a href="/privacidade">Política de privacidad</a></div></footer>
+
+<div class="barra" id="barra"><p><span class="d">US$ 0.55</span>al día</p><a class="boton js-ver" href="#planes">Quiero mis 47 agentes</a></div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var PIXEL='1701165561381774';
+var LINK={std_m:'E109014565S?off=fd3sknic',std_a:'E109014565S?off=fhb81ckl',pre_m:'E109014565S?off=8qigomyc',pre_a:'E109014565S?off=t20l6h00',pre_v:'Y109055666V?off=mg1p9fds'};
+var PRECIO={std_m:19.9,std_a:119.9,pre_m:29.9,pre_a:199.9,pre_v:380};
+var DESPUES={std_m:[29.9,100],std_a:[159,100],pre_m:[49.9,100],pre_a:[250,100],pre_v:[500,1000]};
+
+/* medición: los mismos eventos de la página principal */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Sistema Órbita',currency:'USD',value:29.9});
+
+/* origen de la visita: viaja hasta el checkout */
+var q=new URLSearchParams(location.search);
+function enlace(plan){
+  var u=new URL('https://pay.hotmart.com/'+LINK[plan]);
+  q.forEach(function(v,k){if(/^(utm_|src$|sck$|fbclid$)/.test(k))u.searchParams.set(k,v)});
+  if(!q.get('sck')&&q.get('utm_content'))u.searchParams.set('sck',[q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join('_'));
+  return u.toString();
+}
+var c=new URLSearchParams(q);if(c.get('utm_medium'))c.set('utm_medium','paid_completa');
+if(c.toString())$('#completa').href='/?'+c;
+
+/* planes */
+function usd(n){return 'US$\u00a0'+(n%1?n.toFixed(2):n)}
+var TXT={m:' al mes',a:' al año',v:' pago único'};
+function pinta(p){
+  [['1','std'],['2','pre']].forEach(function(x){
+    var per=p==='v'&&x[1]==='std'?'m':p,k=x[1]+'_'+per,n=PRECIO[k],f=DESPUES[k],t='';
+    $('#n'+x[0]).innerHTML=usd(n)+'<small>'+TXT[per]+'</small>';
+    $('#d'+x[0]).textContent=per==='a'?'US$\u00a0'+(n/365).toFixed(2)+' al día, en un solo pago':per==='v'?'Sin mensualidades':p==='v'?'Este plan sigue mensual':'Cancelas cuando quieras';
+    if(per==='a')t='Ahorras '+usd(+(PRECIO[x[1]+'_m']*12-n).toFixed(2))+' frente a 12 meses. ';
+    $('#t'+x[0]).textContent=t+'Precio para los primeros '+f[1]+' clientes; después, '+usd(f[0])+(per==='v'?'':TXT[per])+'.';
+    var b=$('#b'+x[0]);b.dataset.plan=k;b.href=enlace(k);
+  });
+  $('#uno').hidden=p==='m';
+  $$('.per button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)});
+}
+$$('.per button').forEach(function(b){b.onclick=function(){pinta(b.dataset.p)}});
+pinta('a');
+$$('.js-buy').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.plan;fbq('trackCustom','ClickComprar',{plan:p});
+  fbq('track','InitiateCheckout',{value:PRECIO[p],currency:'USD',content_name:'Sistema Órbita '+p});
+})});
+$$('.js-ver').forEach(function(b){b.addEventListener('click',function(){fbq('trackCustom','VerPlanes',{origen:b.closest('.barra')?'barra':'portada'})})});
+
+/* ejemplos */
+var EJ=[
+{m:'Quiero vender mis empanadas',alt:'Empanadas de plastilina en un plato',t:'Empanadas recién hechas, hoy en tu puerta',s:'Carne, pollo o queso. Elige y pide por WhatsApp.',b:'Pedir por WhatsApp',a:'¿Antojo de empanadas? Las horneamos hoy y te llegan calientes. Escríbenos y separa las tuyas.',c:'Enviar mensaje',g1:'Parte una empanada frente a la cámara: «¿Escuchas ese crujido?»',g2:'Enseña el relleno y di cuánto cuesta la docena.',g3:'Cierra con: «Comenta EMPANADA y te paso el menú».'},
+{m:'Quiero vender mi curso de repostería',alt:'Pastel de chocolate de plastilina en un plato',t:'Aprende repostería desde tu cocina',s:'Clases grabadas, recetas en PDF y un grupo para tus dudas.',b:'Quiero inscribirme',a:'¿Tu pastel se hunde al sacarlo del horno? En la primera clase ves las 3 causas y cómo evitarlas.',c:'Más información',g1:'Muestra un pastel hundido: «A mí me pasaba siempre».',g2:'Explica un error y enséñalo en la mezcla.',g3:'Cierra con: «Comenta CURSO y te mando una clase de muestra».'},
+{m:'Quiero vender mi ebook de postres sin horno',alt:'Bolitas de chocolate de plastilina en un plato',t:'12 postres que no necesitan horno',s:'Descarga el ebook y prepara el primero esta tarde.',b:'Descargar el ebook',a:'Sin horno y con lo que ya tienes en casa. Elige un postre, sigue 4 pasos y llévalo a la mesa.',c:'Comprar',g1:'Muestra el postre terminado: «Esto no pasó por el horno».',g2:'Haz los 4 pasos en cámara rápida.',g3:'Cierra con: «Comenta POSTRE y te paso el ebook».'}];
+var temas=$$('.temas button');
+temas.forEach(function(b,i){b.onclick=function(){
+  var e=EJ[i];temas.forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+  $('#msg').textContent=e.m;$$('#ent [data-e]').forEach(function(n){n.textContent=e[n.dataset.e]});
+  $$('#ent [data-f]').forEach(function(n){n.src='/sol/e'+i+'-1.webp';if(n.alt)n.alt=e.alt});
+}});
+
+/* barra de compra: aparece al pasar la primera pantalla y se esconde en los planes */
+if('IntersectionObserver' in window){
+  var vis={},io=new IntersectionObserver(function(l){l.forEach(function(x){vis[x.target.id||'sol']=x.isIntersecting});$('#barra').classList.toggle('ver',!vis.sol&&!vis.planes)});
+  io.observe($('.sol'));io.observe($('#planes'));
+}
+
+/* cuadro por cuadro, como los videos: un saludo al llegar y otro si tocas la escena */
+var esc=$('#esc'),base=$('#esc0'),red=navigator.connection||{},listo=false,anda=false;
+function saluda(){
+  if(anda||!listo)return;anda=true;var s=[1,0,2,0,1,0,2,0,1,0,2,0],i=0;
+  var h=setInterval(function(){if(i>=s.length){clearInterval(h);anda=false;return}esc.dataset.k=s[i++]},230);
+}
+function carga(){
+  var u=base.currentSrc||base.src;
+  if(!/0-1\.\w+$/.test(u))return;
+  esc.querySelectorAll('.cuadro').forEach(function(n){n.remove()});listo=false;
+  Promise.all([1,2].map(function(k){
+    var im=new Image();im.className='cuadro q'+k;im.alt='';im.decoding='async';im.src=u.replace(/0-1(\.\w+)$/,k+'-1$1');
+    return (im.decode?im.decode():new Promise(function(r){im.onload=r})).then(function(){esc.appendChild(im)});
+  })).then(function(){listo=true;saluda()}).catch(function(){});
+}
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!red.saveData&&!/2g/.test(red.effectiveType||'')){
+  if(document.readyState==='complete')setTimeout(carga,300);else addEventListener('load',function(){setTimeout(carga,300)});
+  esc.addEventListener('click',saluda);
+  matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)').addEventListener('change',function(){setTimeout(carga,400)});
+}
+})();
+</script>
+</body>
+</html>

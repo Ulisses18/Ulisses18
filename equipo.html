@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sistema Órbita: un equipo de IA para tu negocio</title>
+<meta name="description" content="Escribes lo que necesitas y los agentes de IA preparan tus respuestas, tus anuncios y tu plan. Tú revisas y apruebas.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://promptsdeias.online/">
+<meta property="og:title" content="No te falta esfuerzo. Te falta un equipo.">
+<meta property="og:description" content="Agentes de IA para tu negocio, desde US$ 19.90 al mes. Con 7 días de garantía.">
+<meta property="og:image" content="https://promptsdeias.online/filme/og-1.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1B1E38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%230B0B18' stroke='%23FFC154' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="/filme/bc7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/filme/sala-m-1.avif" as="image" type="image/avif" media="not all and (min-width:760px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<link rel="preload" href="/filme/sala-d-1.avif" as="image" type="image/avif" media="(min-width:760px) and (min-aspect-ratio:1/1)" fetchpriority="high">
+<style>
+@font-face{font-family:BC;src:url(/filme/bc7.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(/filme/b4.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/filme/b6.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:BCf;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:76%;ascent-override:118%;descent-override:26%}
+:root{--noche:#10132C;--pared:#1B1E38;--panel:#171B52;--oro:#FFC154;--tinta:#14122B;--claro:#F3F5FF;--mut:#BCC4E8;--linea:rgba(188,196,232,.24);--lado:20px;--tapa:170px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Barlow,system-ui,sans-serif;color:var(--claro);background:var(--noche);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:BC,BCf,sans-serif;font-weight:700;line-height:.96}
+b,strong{font-weight:600}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+/* la sala del video: misma mesa, misma hora */
+.sala{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--pared)}
+.vista{position:absolute;inset:0 0 calc(var(--tapa) - 62px);overflow:hidden}
+.vista img,.vista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.vista video{opacity:0;transition:opacity .5s}
+.vista.viva video{opacity:1}
+.vista::after{content:"";position:absolute;inset:0 0 auto;height:46%;background:linear-gradient(rgba(20,22,46,.82),rgba(20,22,46,.55) 55%,rgba(20,22,46,0))}
+.techo{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 var(--lado)}
+.logo{display:flex;align-items:center;gap:9px;font:700 23px/1 BC,BCf,sans-serif;text-decoration:none}
+.logo i{width:19px;height:19px;border-radius:50%;background:#0B0B18;box-shadow:0 0 0 2px #FFE2AE,0 0 12px 3px rgba(255,193,84,.75)}
+.techo a:last-child{font-weight:600;font-size:17px;padding:12px 0 12px 20px;text-underline-offset:4px;text-decoration-thickness:2px}
+.dice{position:relative;z-index:2;flex:1;padding:clamp(2px,calc((100vh - 640px)*.2),64px) var(--lado) 0;padding-top:clamp(2px,calc((100svh - 640px)*.2),64px)}
+h1{font-size:min(11.9vw,8svh);letter-spacing:-.005em;text-shadow:0 2px 18px rgba(8,9,24,.6)}
+h1 span{display:block;white-space:nowrap}
+h1 .oro{color:var(--oro);font-size:1.107em;line-height:1.02}
+.dice p{max-width:37ch;margin-top:11px;font-size:min(17.5px,4.5vw);line-height:1.38;color:#EDF0FF;text-shadow:0 1px 10px rgba(8,9,24,.75)}
+.pausa{position:absolute;z-index:3;right:12px;bottom:calc(var(--tapa) + 10px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(16,19,44,.62)}
+.pausa i{width:12px;height:14px;border:solid #fff;border-width:0 4px}
+.pausa[aria-pressed=true] i{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.muelle{position:sticky;bottom:0;z-index:4;padding:13px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--noche)}
+.precio{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 7px;font-size:17px;line-height:1.2}
+.precio .d{font-size:min(38px,9.8vw);color:var(--oro);letter-spacing:-.01em}
+.precio small{width:100%;margin-top:3px;font-size:min(15px,3.85vw);color:var(--mut)}
+.boton{display:block;width:100%;border:0;border-radius:999px;padding:14px 20px 16px;font:700 26px/1.05 BC,BCf,sans-serif;text-align:center;text-decoration:none;color:var(--tinta);background:var(--oro);transition:background .12s}
+.boton:hover{background:#FFD27F}
+.boton:active{background:#EFA935}
+.muelle .boton{margin:11px 0 10px}
+.seguro{font-size:min(14.5px,3.95vw);line-height:1.3;text-align:center;color:var(--mut)}
+
+section{padding:58px var(--lado)}
+.ancho{max-width:1160px;margin:0 auto}
+h2{font-size:clamp(38px,10.4vw,62px);letter-spacing:-.005em;text-wrap:balance}
+.baja{color:var(--mut);max-width:54ch;margin-top:12px}
+.nota{font-size:15px;color:var(--mut);max-width:62ch}
+
+/* de la nota al trabajo listo */
+.notas{padding-top:46px}
+.casos{display:grid;gap:40px;margin-top:26px}
+.caso{--c:#7FD8FF;position:relative}
+.caso .foto{margin:0 calc(var(--lado)*-1);height:236px;overflow:hidden;-webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)}
+.caso .foto img{width:100%;height:100%;object-fit:cover}
+.hecho{position:relative;margin-top:-58px;padding:17px 17px 18px;border:1.5px solid var(--c);border-radius:20px;background:linear-gradient(160deg,#20256B,#13174A 70%);box-shadow:0 0 30px -4px color-mix(in srgb,var(--c) 45%,transparent)}
+.hecho header{display:grid;grid-template-columns:52px 1fr;column-gap:11px;align-items:center;margin-bottom:14px}
+.hecho header img{width:78px;height:78px;max-width:none;margin:-22px 0 -14px -18px;grid-row:span 2}
+.hecho h3{font-size:25px;line-height:1;color:var(--c);align-self:end}
+.hecho header p{font-size:15px;line-height:1.25;color:var(--mut);margin-top:3px;align-self:start}
+.globo{width:fit-content;max-width:88%;padding:9px 13px 10px;border-radius:15px 15px 15px 5px;font-size:16px;line-height:1.36;background:#2D3480}
+.globo b{display:block;font-size:14px;color:#C8D0FF}
+.globo.tuyo{margin:8px 0 0 auto;border-radius:15px 15px 5px 15px;color:#0C1C3C;background:#A9DCFF}
+.total{margin-top:14px;font-weight:600;font-size:16px;line-height:1.35}
+.barras{display:grid;gap:11px;font-size:16px;line-height:1.2}
+.barras div{display:grid;grid-template-columns:1fr auto;gap:5px 10px}
+.barras b{font-size:17px}
+.barras i{grid-column:1/-1;height:11px;border-radius:6px;background:linear-gradient(90deg,var(--k) var(--v),#2B3179 0)}
+.anuncios{list-style:none;display:grid;gap:8px}
+.anuncios li{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;padding:9px 12px 10px;border-radius:12px;background:#262C76;font-size:15px;line-height:1.28;color:#D3DAFB}
+.anuncios b{display:block;font-size:16px;color:var(--claro)}
+.anuncios span{padding:5px 12px 6px;border-radius:99px;font-weight:600;font-size:15px;white-space:nowrap;color:#14122B;background:var(--k)}
+.notas .nota{margin-top:30px}
+
+/* el sistema completo */
+.cine{background:linear-gradient(var(--noche),#0A0C20 30%,#0A0C20 72%,var(--noche))}
+.pantalla{position:relative;width:min(100%,360px);aspect-ratio:9/16;margin:24px auto 0;border-radius:26px;overflow:hidden;background:#05060F}
+.pantalla img,.pantalla video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tocar{position:absolute;inset:0;width:100%;border:0;background:none}
+.tocar span{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:13px 24px 14px 21px;border-radius:99px;font:700 24px/1 BC,BCf,sans-serif;white-space:nowrap;color:var(--tinta);background:var(--claro)}
+.tocar span::before{content:"";border:solid transparent;border-width:10px 0 10px 16px;border-left-color:currentColor}
+.tocar:focus-visible{outline-offset:-6px}
+
+/* áreas */
+.areas{margin-top:20px;border-top:1px solid var(--linea)}
+.areas details{border-bottom:1px solid var(--linea)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.areas summary{display:grid;grid-template-columns:72px 1fr 20px;column-gap:13px;align-items:center;padding:13px 0}
+.areas img{width:84px;height:84px;max-width:none;margin:-3px -6px;grid-row:span 2}
+.areas h3{font-size:27px;line-height:1;align-self:end}
+.areas h3 span{color:var(--c)}
+.areas .que{grid-column:2;align-self:start;margin-top:5px;font-size:15.5px;line-height:1.36;color:var(--mut)}
+.mas{position:relative;width:18px;height:18px}
+.areas .mas{grid-area:1/3/span 2}
+.mas::before,.mas::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2.5px;border-radius:2px;background:var(--oro);transition:transform .16s}
+.mas::after{transform:rotate(90deg)}
+[open]>summary .mas::after{transform:none}
+.areas ul{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 19px 85px}
+.areas li{padding:5px 11px;border-radius:8px;font-size:15px;line-height:1.3;background:rgba(188,196,232,.13)}
+
+/* planes */
+.per{display:flex;margin:22px 0 18px;padding:4px;border-radius:99px;background:#1D2256}
+.per button{flex:1;min-height:46px;border:0;border-radius:99px;background:none;font-weight:600;font-size:16px;white-space:nowrap}
+.per button[aria-pressed=true]{color:var(--tinta);background:var(--claro)}
+.planes{display:grid;gap:18px}
+.plan{min-width:0;padding:24px 22px 26px;border-radius:22px}
+.plan h3{font-size:34px}
+.plan h3+p{font-size:17px;font-weight:600;margin-top:3px}
+.cifra{font:700 min(58px,14.6vw)/.95 BC,BCf,sans-serif;margin-top:16px;letter-spacing:-.01em;white-space:nowrap}
+.cifra small{font-size:min(25px,6.4vw);letter-spacing:0}
+.dia{font-size:18px;font-weight:600;margin-top:4px;min-height:1.5em}
+.tras{font-size:15px;line-height:1.4;margin-top:6px}
+.plan ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px}
+.plan li{position:relative;padding-left:27px;font-size:16.5px;line-height:1.38}
+.plan li::before{content:"";position:absolute;left:3px;top:4px;width:8px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.std{border:1.5px solid rgba(188,196,232,.34);background:var(--panel)}
+.std .tras,.std .dia{color:var(--mut)}
+.std .cifra{color:var(--oro)}
+.pre{color:var(--tinta);background:linear-gradient(165deg,#FFD98F,#FFC154 55%,#F7AE3A)}
+.pre .boton{color:#FFD07A;background:var(--tinta)}
+.pre .boton:hover{background:#2A2650}
+.pre :focus-visible{outline-color:var(--tinta)}
+
+.dudas .lista{margin-top:16px;border-top:1px solid var(--linea)}
+.dudas details{border-bottom:1px solid var(--linea)}
+.dudas summary{display:grid;grid-template-columns:1fr 20px;gap:14px;align-items:center;padding:17px 0;font-weight:600;font-size:18px;line-height:1.3}
+.dudas details p{padding:0 34px 19px 0;color:var(--mut);max-width:66ch}
+footer{padding:26px var(--lado) 120px;font-size:15px;color:var(--mut);border-top:1px solid var(--linea)}
+footer .ancho{display:flex;flex-wrap:wrap;gap:6px 26px}
+footer a{padding:10px 0}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:14px;padding:10px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--noche);border-top:1px solid var(--linea);transform:translateY(110%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+.barra.ver{transform:none;visibility:visible;transition:transform .22s}
+.barra p{font-size:14px;line-height:1.15;white-space:nowrap;color:var(--mut)}
+.barra p .d{display:block;font-size:25px;color:var(--oro)}
+.barra .boton{font-size:23px;padding:11px 12px 13px}
+
+@media (min-width:600px){:root{--tapa:206px;--lado:32px}h1{font-size:min(9.4vw,7svh)}.dice p{font-size:25px}.precio{font-size:21px}.precio .d{font-size:52px}.precio small{font-size:19px}.seguro{font-size:18px}.caso .foto{height:300px}.hecho{max-width:520px;margin-left:auto;margin-right:auto}}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+ :root{--lado:5vw}
+ .sala{display:block;min-height:max(100vh,540px);min-height:max(100svh,540px);overflow:hidden;background:var(--noche)}
+ .vista{inset:0 0 0 auto;width:min(72vw,132vh);width:min(72vw,132svh);-webkit-mask:linear-gradient(90deg,transparent,#000 42%);mask:linear-gradient(90deg,transparent,#000 42%)}
+ .vista img,.vista video{object-position:50% 78%}
+ .vista::after{display:none}
+ .techo{height:min(84px,11svh)}
+ .logo{font-size:max(28px,1.9vw)}
+ .techo a:last-child{font-size:max(20px,1.3vw)}
+ .dice{padding:min(8.5svh,90px) var(--lado) 0}
+ h1{font-size:min(5vw,10.4svh)}
+ .dice p{max-width:33ch;margin-top:min(2.4svh,34px);font-size:clamp(17px,1.5vw,42px);line-height:1.42}
+ .muelle{position:relative;width:min(38vw,1080px);margin:min(3.4svh,52px) 0 0 var(--lado);padding:0 0 26px;background:none}
+ .precio{font-size:clamp(17px,1.5vw,42px)}
+ .precio .d{font-size:min(4.2vw,8svh)}
+ .precio small{font-size:clamp(15px,1.2vw,33px)}
+ .muelle .boton{font-size:clamp(23px,2.1vw,58px);padding:.5em 1em .58em;margin:min(2.6svh,34px) 0 min(2svh,24px)}
+ .seguro{text-align:left;font-size:clamp(14.5px,1.15vw,32px)}
+ .pausa{right:24px;bottom:24px}
+ section{padding-top:92px;padding-bottom:92px}
+ .ancho{max-width:1440px}
+ .casos{grid-template-columns:repeat(3,1fr);gap:26px;align-items:start;margin-top:40px}
+ .caso .foto{margin:0;height:min(20vw,300px);border-radius:18px 18px 0 0}
+ .hecho{max-width:none;margin:-46px 12px 0}
+ .cine .ancho{display:grid;grid-template-columns:1fr minmax(300px,390px);gap:8%;align-items:center}
+ .cine h2{font-size:min(6vw,96px)}
+ .cine .baja{font-size:20px}
+ .pantalla{margin:0;width:100%}
+ .areas{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:start}
+ .per{width:440px}
+ .planes{grid-template-columns:1fr 1.12fr;align-items:start;gap:26px}
+ .plan{padding:34px 34px 38px}
+ .dudas .ancho{display:grid;grid-template-columns:.7fr 1fr;gap:6%}
+ .dudas .lista{margin-top:0}
+ footer{padding-bottom:40px}
+ .barra{display:none}
+}
+@media (min-width:760px) and (max-width:1020px) and (min-aspect-ratio:1/1){.casos{grid-template-columns:1fr;max-width:560px}.caso .foto{height:300px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="top">
+<div class="sala" id="sala">
+  <div class="vista" id="vista">
+    <picture>
+      <source media="(min-width:760px) and (min-aspect-ratio:1/1)" type="image/avif" srcset="/filme/sala-d-1.avif">
+      <source media="(min-width:760px) and (min-aspect-ratio:1/1)" type="image/webp" srcset="/filme/sala-d-1.webp">
+      <source type="image/avif" srcset="/filme/sala-m-1.avif">
+      <img src="/filme/sala-m-1.webp" width="1080" height="1920" fetchpriority="high" alt="Un escritorio a las 2:47 de la mañana. Sobre la computadora giran los agentes de Órbita, como planetas de colores.">
+    </picture>
+  </div>
+  <div class="techo"><a class="logo" href="#top"><i></i>Órbita</a><a href="#planes">Planes</a></div>
+  <div class="dice">
+    <h1><span>No te falta esfuerzo. </span><span class="oro">Te falta un equipo.</span></h1>
+    <p>Los agentes de IA preparan tus respuestas, tus anuncios y tu plan. Tú apruebas todo.</p>
+  </div>
+  <button class="pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar la animación" hidden><i></i></button>
+  <div class="muelle">
+    <p class="precio"><span>Desde</span><span class="d">US$ 19.90</span><span>al mes</span><small>20 agentes. Los 47, por US$ 29.90 al mes.</small></p>
+    <a class="boton js-ver" href="#planes">Quiero mi equipo</a>
+    <p class="seguro">Compra segura por Hotmart, con 7 días de garantía</p>
+  </div>
+</div>
+
+<section class="notas" id="notas"><div class="ancho">
+  <h2>De nota pegada a trabajo listo</h2>
+  <p class="baja">Tres pendientes de tu pared y lo que te entrega cada agente.</p>
+  <div class="casos">
+    <article class="caso" style="--c:#7FD8FF">
+      <div class="foto"><img src="/filme/nota-1-1.webp" width="1200" height="810" loading="lazy" alt="Nota adhesiva en la pared: Contestar a 14 clientes"></div>
+      <div class="hecho">
+        <header><img src="/filme/p-v-1.webp" width="200" height="200" loading="lazy" alt=""><h3>Closer de mensajes</h3><p>Responde a tus clientes</p></header>
+        <p class="globo"><b>Mariana</b>Hola, ¿siguen ahí?</p>
+        <p class="globo tuyo">¡Hola, Mariana! Sí, aquí estamos. Lo tenemos en tu talla. ¿Te lo enviamos hoy?</p>
+        <p class="total">14 respuestas listas para que las revises y las envíes.</p>
+      </div>
+    </article>
+    <article class="caso" style="--c:#FFC154">
+      <div class="foto"><img src="/filme/nota-2-1.webp" width="1200" height="810" loading="lazy" alt="Nota adhesiva en la pared: ¿Por qué no compran?"></div>
+      <div class="hecho">
+        <header><img src="/filme/p-m-1.webp" width="200" height="200" loading="lazy" alt=""><h3>Analista de checkout y oferta</h3><p>Busca dónde se cae la venta</p></header>
+        <div class="barras">
+          <div style="--k:#A9DCFF;--v:100%"><span>Ven el producto</span><b>100</b><i></i></div>
+          <div style="--k:#FFC154;--v:34%"><span>Van a pagar</span><b>34</b><i></i></div>
+          <div style="--k:#FF7A8C;--v:6%"><span>Terminan de pagar</span><b>6</b><i></i></div>
+        </div>
+        <p class="total">Se van al ver el costo de envío. Solución: mostrarlo desde el inicio.</p>
+      </div>
+    </article>
+    <article class="caso" style="--c:#5BE0A0">
+      <div class="foto"><img src="/filme/nota-3-1.webp" width="1200" height="810" loading="lazy" alt="Nota adhesiva en la pared: Cambiar el anuncio"></div>
+      <div class="hecho">
+        <header><img src="/filme/p-g-1.webp" width="200" height="200" loading="lazy" alt=""><h3>Gestor de tráfico</h3><p>Mejora tus anuncios</p></header>
+        <ul class="anuncios">
+          <li><div><b>Anuncio 1</b>Muchos clics, cero ventas</div><span style="--k:#FF9AA8">Pausar</span></li>
+          <li><div><b>Anuncio 2</b>El que sí trae clientes</div><span style="--k:#5BE0A0">Subir</span></li>
+          <li><div><b>Anuncio 3</b>Mejor gancho en la primera línea</div><span style="--k:#FFC154">Texto nuevo</span></li>
+        </ul>
+      </div>
+    </article>
+  </div>
+  <p class="nota">Ejemplo con datos inventados. Los agentes preparan el trabajo; enviar, publicar o gastar siempre depende de tu aprobación.</p>
+</div></section>
+
+<section class="cine" id="video"><div class="ancho">
+  <div><h2>Todo lo que hace Órbita, en 90 segundos</h2><p class="baja">Tus ventas por país, los agentes de cada área y lo que recibes con tu plan.</p></div>
+  <div class="pantalla">
+    <img src="/filme/cine-1.webp" width="720" height="1280" loading="lazy" alt="El planeta Tierra flota sobre un escritorio, rodeado por los agentes de Órbita">
+    <video id="film" playsinline preload="none" controls hidden aria-label="Video de 90 segundos sobre Órbita, con subtítulos en español"></video>
+    <button class="tocar" id="tocar" type="button"><span>Ver el video</span></button>
+  </div>
+</div></section>
+
+<section id="equipo"><div class="ancho">
+  <h2>Los 47, por área</h2>
+  <p class="baja">Toca un área y mira quiénes trabajan en ella.</p>
+  <div class="areas">
+    <details style="--c:#7FD8FF"><summary><img src="/filme/p-v-1.webp" width="200" height="200" loading="lazy" alt=""><h3><span>7</span> de ventas</h3><span class="que">Buscan por qué no se cierra el pago y escriben a quien no compró.</span><i class="mas"></i></summary><ul><li>Analista de checkout y oferta</li><li>Recuperador de ventas</li><li>Closer de mensajes</li><li>Mensajero</li><li>Atención al cliente</li><li>Analista de ventas</li><li>Ventas</li></ul></details>
+    <details style="--c:#FFC154"><summary><img src="/filme/p-m-1.webp" width="200" height="200" loading="lazy" alt=""><h3><span>12</span> de marketing</h3><span class="que">Estudian a tu público y dicen qué anuncio pausar o escalar.</span><i class="mas"></i></summary><ul><li>Gestor de tráfico</li><li>Marketing</li><li>Analista de nicho y público</li><li>Investigación de mercado</li><li>Espía de videos virales</li><li>Viralizador</li><li>Calendario de contenido</li><li>Social media</li><li>Influencer digital</li><li>Branding</li><li>Medición</li><li>Director de crecimiento</li></ul></details>
+    <details style="--c:#FF8FC0"><summary><img src="/filme/p-c-1.webp" width="200" height="200" loading="lazy" alt=""><h3><span>7</span> de creación</h3><span class="que">Escriben textos, guiones y variaciones de anuncio, y definen el diseño.</span><i class="mas"></i></summary><ul><li>Fábrica de creativos</li><li>Guionista</li><li>Redactor</li><li>Diseñador</li><li>Diseñador web</li><li>Arquitecto 3D</li><li>Revisor</li></ul></details>
+    <details style="--c:#93B4FF"><summary><img src="/filme/p-t-1.webp" width="200" height="200" loading="lazy" alt=""><h3><span>7</span> de tecnología</h3><span class="que">Arman la estructura de tu página y automatizan lo repetitivo.</span><i class="mas"></i></summary><ul><li>Arquitecto de sitios</li><li>Arquitecto web</li><li>Dev</li><li>Ingeniero de software</li><li>Automatizador</li><li>Seguridad</li><li>Maestro de skills</li></ul></details>
+    <details style="--c:#5BE0A0"><summary><img src="/filme/p-g-1.webp" width="200" height="200" loading="lazy" alt=""><h3><span>10</span> de gestión</h3><span class="que">Ordenan prioridades, tareas, plazos y tu agenda.</span><i class="mas"></i></summary><ul><li>Gestor general</li><li>Gestor</li><li>Gerente de proyectos</li><li>Gestor de tareas</li><li>Gestión de equipo</li><li>Analista de personas</li><li>Asistente personal</li><li>Negocio</li><li>Consejero</li><li>Oráculo, la memoria de la red</li></ul></details>
+    <details style="--c:#C6A4FF"><summary><img src="/filme/p-f-1.webp" width="200" height="200" loading="lazy" alt=""><h3><span>4</span> de finanzas y legal</h3><span class="que">Revisan números, caja, impuestos y contratos. No reemplazan a un contador ni a un abogado.</span><i class="mas"></i></summary><ul><li>Contador</li><li>Tesorero</li><li>Auditor</li><li>Abogado</li></ul></details>
+  </div>
+</div></section>
+
+<section id="planes" style="padding-top:36px"><div class="ancho">
+  <h2>Elige tu plan</h2>
+  <div class="per" role="group" aria-label="Forma de pago"><button type="button" data-p="m" aria-pressed="true">Mensual</button><button type="button" data-p="a" aria-pressed="false">Anual</button><button type="button" data-p="v" aria-pressed="false">De por vida</button></div>
+  <div class="planes">
+    <div class="plan std">
+      <h3>Standard</h3><p>20 agentes de ventas, anuncios y contenido</p>
+      <p class="cifra" id="n1">US$ 19.90<small> al mes</small></p>
+      <p class="dia" id="d1">Cancelas cuando quieras</p>
+      <p class="tras" id="t1">Precio para los primeros 100 clientes; después, US$ 29.90 al mes.</p>
+      <ul><li>Misiones en la app y dentro de Claude y ChatGPT</li><li>El Mundo: tus anuncios por país</li><li>4 bonos: 6 páginas web para adaptar, guía de 7 pasos con 12 prompts, plugin para Claude y Orquestador de IAs</li></ul>
+      <a class="boton js-buy" id="b1" data-plan="std_m" href="https://pay.hotmart.com/E109014565S?off=fd3sknic">Quiero el Standard</a>
+    </div>
+    <div class="plan pre">
+      <h3>Premium</h3><p>Los 47 agentes</p>
+      <p class="cifra" id="n2">US$ 29.90<small> al mes</small></p>
+      <p class="dia" id="d2">Cancelas cuando quieras</p>
+      <p class="tras" id="t2">Precio para los primeros 100 clientes; después, US$ 49.90 al mes.</p>
+      <ul><li>Misiones en la app y dentro de Claude y ChatGPT</li><li>El Mundo: tus anuncios por país</li><li>Kit Premium: 8 prompts para productos de precio bajo y páginas inmersivas</li><li>9 sitios donde ofrecer tus servicios y 3 guiones para negocios de tu región</li><li>Soporte prioritario por WhatsApp</li><li>4 bonos: 6 páginas web para adaptar, guía de 7 pasos con 12 prompts, plugin para Claude y Orquestador de IAs</li><li id="uno" hidden>Configuración 1 a 1 de 30 minutos</li></ul>
+      <a class="boton js-buy" id="b2" data-plan="pre_m" href="https://pay.hotmart.com/E109014565S?off=8qigomyc">Quiero el Premium</a>
+    </div>
+  </div>
+  <p class="nota" style="margin-top:20px">Pagas en tu moneda local por Hotmart. Según tu país, el checkout puede sumar impuestos. Tienes 7 días para pedir el reembolso.</p>
+</div></section>
+
+<section class="dudas" style="padding-top:24px"><div class="ancho">
+  <h2>Antes de comprar</h2>
+  <div class="lista">
+    <details><summary>¿Necesito saber programar?<i class="mas"></i></summary><p>No. Escribes la misión como le hablarías a una persona y los agentes devuelven el trabajo en texto.</p></details>
+    <details><summary>¿Tengo que pagar una IA aparte?<i class="mas"></i></summary><p>Dentro de Claude, Órbita usa tu plan de Claude. En la app conectas la IA que prefieras con tu clave; Gemini tiene una opción gratuita para empezar.</p></details>
+    <details><summary>¿Los agentes publican o gastan dinero solos?<i class="mas"></i></summary><p>No. Preparan borradores y propuestas. Enviar, publicar o comprar siempre necesita tu confirmación.</p></details>
+    <details><summary>¿Me garantizan ventas?<i class="mas"></i></summary><p>No. Órbita prepara el trabajo; los resultados dependen de tu oferta y de tu mercado.</p></details>
+    <details><summary>¿Qué pasa después de pagar?<i class="mas"></i></summary><p>Entras a la app con el correo de tu compra y lanzas tu primera misión: escribes qué vendes y qué necesitas.</p></details>
+    <details><summary>¿Y si no es para mí?<i class="mas"></i></summary><p>Pides el reembolso por Hotmart dentro de los primeros 7 días y te devuelven el dinero. También cancelas desde tu cuenta de Hotmart cuando quieras.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="ancho"><a id="completa" href="/">Ver la página completa</a><a href="mailto:ulissesalan1010@gmail.com">ulissesalan1010@gmail.com</a><a href="/privacidade">Política de privacidad</a></div></footer>
+
+<aside class="barra" id="barra" aria-label="Compra"><p>Desde<span class="d">US$ 19.90</span>al mes</p><a class="boton js-ver" href="#planes">Quiero mi equipo</a></aside>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+var PIXEL='1701165561381774';
+var LINK={std_m:'E109014565S?off=fd3sknic',std_a:'E109014565S?off=fhb81ckl',pre_m:'E109014565S?off=8qigomyc',pre_a:'E109014565S?off=t20l6h00',pre_v:'Y109055666V?off=mg1p9fds'};
+var PRECIO={std_m:19.9,std_a:119.9,pre_m:29.9,pre_a:199.9,pre_v:380};
+var DESPUES={std_m:[29.9,100],std_a:[159,100],pre_m:[49.9,100],pre_a:[250,100],pre_v:[500,1000]};
+
+/* medición: los mismos eventos de las otras dos páginas */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init',PIXEL);fbq('track','PageView');fbq('track','ViewContent',{content_name:'Sistema Órbita',currency:'USD',value:19.9});
+
+/* origen de la visita: viaja hasta el checkout */
+var q=new URLSearchParams(location.search);
+function enlace(plan){
+  var u=new URL('https://pay.hotmart.com/'+LINK[plan]);
+  q.forEach(function(v,k){if(/^(utm_|src$|sck$|fbclid$)/.test(k))u.searchParams.set(k,v)});
+  if(!q.get('sck')&&q.get('utm_content'))u.searchParams.set('sck',[q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join('_'));
+  return u.toString();
+}
+var c=new URLSearchParams(q);if(c.get('utm_medium'))c.set('utm_medium','paid_completa');
+if(c.toString())$('#completa').href='/?'+c;
+
+/* planes */
+function usd(n){return 'US$\u00a0'+(n%1?n.toFixed(2):n)}
+var TXT={m:' al mes',a:' al año',v:' pago único'};
+function pinta(p){
+  [['1','std'],['2','pre']].forEach(function(x){
+    var per=p==='v'&&x[1]==='std'?'m':p,k=x[1]+'_'+per,n=PRECIO[k],f=DESPUES[k],t='';
+    $('#n'+x[0]).innerHTML=usd(n)+'<small>'+TXT[per]+'</small>';
+    $('#d'+x[0]).textContent=per==='a'?'US$\u00a0'+(n/365).toFixed(2)+' al día, en un solo pago':per==='v'?'Sin mensualidades':p==='v'?'Este plan sigue mensual':'Cancelas cuando quieras';
+    if(per==='a')t='Ahorras '+usd(+(PRECIO[x[1]+'_m']*12-n).toFixed(2))+' frente a 12 meses. ';
+    $('#t'+x[0]).textContent=t+'Precio para los primeros '+f[1]+' clientes; después, '+usd(f[0])+(per==='v'?'':TXT[per])+'.';
+    var b=$('#b'+x[0]);b.dataset.plan=k;b.href=enlace(k);
+  });
+  $('#uno').hidden=p==='m';
+  $$('.per button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.p===p)});
+}
+$$('.per button').forEach(function(b){b.onclick=function(){pinta(b.dataset.p)}});
+pinta('m');
+$$('.js-buy').forEach(function(b){b.addEventListener('click',function(){
+  var p=b.dataset.plan;fbq('trackCustom','ClickComprar',{plan:p});
+  fbq('track','InitiateCheckout',{value:PRECIO[p],currency:'USD',content_name:'Sistema Órbita '+p});
+})});
+$$('.js-ver').forEach(function(b){b.addEventListener('click',function(){fbq('trackCustom','VerPlanes',{origen:b.closest('.barra')?'barra':'portada'})})});
+
+/* barra de compra: aparece al pasar la primera pantalla; se esconde en los planes y mientras ves el video */
+var enSala=true,film=$('#film'),vis={sala:true};
+function barra(){$('#barra').classList.toggle('ver',!vis.sala&&!vis.planes&&!(vis.video&&!film.hidden))}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(l){l.forEach(function(x){vis[x.target.id]=x.isIntersecting});barra();if(enSala!==vis.sala){enSala=vis.sala;anima()}});
+  [$('#sala'),$('#planes'),$('#video')].forEach(function(e){io.observe(e)});
+}
+
+/* la órbita se mueve: carga después de la página, se pausa fuera de la vista y con el botón */
+var vista=$('#vista'),pausa=$('#pausa'),red=navigator.connection||{},ancha=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)'),orb=null,quieta=false;
+function anima(){if(!orb)return;if(quieta||!enSala)orb.pause();else{var r=orb.play();if(r)r.catch(function(){})}}
+function carga(){
+  if(orb)orb.remove();vista.classList.remove('viva');
+  orb=document.createElement('video');orb.muted=orb.defaultMuted=true;orb.loop=true;orb.playsInline=true;
+  orb.setAttribute('playsinline','');orb.setAttribute('aria-hidden','true');orb.tabIndex=-1;orb.disablePictureInPicture=true;
+  orb.addEventListener('playing',function(){vista.classList.add('viva');pausa.hidden=false},{once:true});
+  orb.src='/filme/orbita-'+(ancha.matches?'d':'m')+'-1.mp4';vista.appendChild(orb);anima();
+}
+pausa.onclick=function(){quieta=!quieta;pausa.setAttribute('aria-pressed',quieta);anima()};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!red.saveData&&!/2g/.test(red.effectiveType||'')){
+  if(document.readyState==='complete')setTimeout(carga,300);else addEventListener('load',function(){setTimeout(carga,300)});
+  ancha.addEventListener('change',carga);
+}
+
+/* el video completo carga solo si lo pides */
+$('#tocar').onclick=function(){
+  film.src='/filme/orbita-90s-1.mp4';film.hidden=false;this.hidden=true;barra();
+  var r=film.play();if(r)r.catch(function(){});film.focus();fbq('trackCustom','VerVideo',{video:'planeta_90s'});
+};
+})();
+</script>
+</body>
+</html>

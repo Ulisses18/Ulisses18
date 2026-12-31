@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema Órbita: 47 agentes de IA para vender</title>
+<meta name="description" content="Agentes de IA que escrevem o anúncio, a resposta no direct e a mensagem para quem pediu preço e sumiu. R$ 159,90 uma vez, 1 ano de acesso.">
+<link rel="canonical" href="https://promptsdeias.online/pt">
+<meta property="og:url" content="https://promptsdeias.online/pt">
+<meta property="og:image" content="https://promptsdeias.online/pt/filme/og-pt-2.jpg">
+<meta property="og:title" content="Pediu o preço e sumiu? Tem um agente para isso.">
+<meta property="og:description" content="47 agentes de IA dentro do Claude ou do ChatGPT. R$ 159,90 uma vez, com 7 dias de garantia.">
+<meta property="og:type" content="website">
+
+<meta name="theme-color" content="#1B1E38">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%230B0B18' stroke='%23FFC154' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preload" href="/pt/filme/bc7.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:BC;src:url(/pt/filme/bc7.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Barlow;src:url(/pt/filme/b4.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Barlow;src:url(/pt/filme/b6.woff2) format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:BCf;src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Roboto");size-adjust:76%;ascent-override:118%;descent-override:26%}
+/* Regra da página: o sistema é escuro, o trabalho pronto é papel claro, e dourado é só preço e botão. */
+:root{--noite:#10132C;--parede:#1B1E38;--fundo:#070A20;--ouro:#FFC154;--tinta:#14122B;--claro:#F3F5FF;--mudo:#BCC4E8;--papel:#F6F7FF;--fio:rgba(188,196,232,.24);--lado:20px;--doca:201px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 17px/1.5 Barlow,system-ui,sans-serif;color:var(--claro);background:var(--noite);-webkit-font-smoothing:antialiased}
+h1,h2,h3,.d{font-family:BC,BCf,sans-serif;font-weight:700;line-height:.98}
+b,strong{font-weight:600}
+a{color:inherit}
+ul,ol{list-style:none}
+img,video{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;cursor:pointer}
+[hidden]{display:none!important}
+.so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:8px}
+
+/* abertura: a sala do filme */
+.sala{position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;background:var(--parede)}
+.vista{position:absolute;inset:0 0 calc(var(--doca) - 62px);overflow:hidden}
+.vista img,.vista video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.vista video{opacity:0;transition:opacity .5s}
+.vista.viva video{opacity:1}
+.vista::after{content:"";position:absolute;inset:0 0 auto;height:50%;background:linear-gradient(rgba(20,22,46,.86),rgba(20,22,46,.6) 58%,rgba(20,22,46,0))}
+.teto{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 var(--lado)}
+.logo{display:flex;align-items:center;gap:9px;font:700 23px/1 BC,BCf,sans-serif;text-decoration:none}
+.logo i{width:19px;height:19px;border-radius:50%;background:#0B0B18;box-shadow:0 0 0 2px #FFE2AE,0 0 12px 3px rgba(255,193,84,.75)}
+.teto a:last-child{font-weight:600;padding:12px 0 12px 20px;text-underline-offset:4px;text-decoration-thickness:2px}
+.diz{position:relative;z-index:2;flex:1;padding:clamp(4px,calc((100vh - 640px)*.14),44px) var(--lado) 0;padding-top:clamp(4px,calc((100svh - 640px)*.14),44px)}
+h1{font-size:min(9.15vw,6.4svh);text-shadow:0 2px 18px rgba(8,9,24,.6)}
+h1 span{display:block;white-space:nowrap}
+.diz p{max-width:39ch;text-wrap:pretty;margin-top:12px;font-size:min(17.5px,4.5vw);line-height:1.4;color:#EDF0FF;text-shadow:0 1px 10px rgba(8,9,24,.8)}
+.pausa{position:absolute;z-index:3;right:12px;bottom:calc(var(--doca) + 10px);display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;background:rgba(16,19,44,.62)}
+.pausa i{width:12px;height:14px;border:solid #fff;border-width:0 4px}
+.pausa[aria-pressed=true] i{width:0;height:0;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff;margin-left:3px}
+.doca{position:sticky;bottom:0;z-index:4;padding:13px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--noite)}
+.preco{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 9px;font-size:17px;line-height:1.2}
+.preco .d{font-size:min(44px,11.4vw);color:var(--ouro)}
+.preco small{width:100%;margin-top:2px;font-size:min(15.5px,4vw);color:var(--mudo)}
+.antes{display:block;font-weight:600;line-height:1.1;text-decoration:line-through;text-decoration-thickness:2px}
+.preco .antes{width:100%;margin-bottom:3px;font-size:1.12em;color:var(--mudo)}
+.botao{display:block;width:100%;border:0;border-radius:999px;padding:14px 20px 16px;font:700 26px/1.05 BC,BCf,sans-serif;text-align:center;text-decoration:none;color:var(--tinta);background:var(--ouro);transition:background .12s}
+.botao:hover{background:#FFD27F}
+.botao:active{background:#EFA935}
+.doca .botao{margin:11px 0 10px}
+.seguro{font-size:min(14.5px,3.95vw);line-height:1.3;text-align:center;color:var(--mudo)}
+
+section{padding:64px var(--lado)}
+.largo{max-width:1160px;margin:0 auto}
+h2{font-size:clamp(39px,10.4vw,62px);text-wrap:balance}
+.abre{color:var(--mudo);max-width:52ch;margin-top:14px;text-wrap:pretty}
+.miudo{font-size:15px;line-height:1.45;color:var(--mudo);max-width:60ch}
+
+/* o pedido e o que voltou */
+.pedido{padding-top:52px}
+.fala{margin-top:26px;padding:15px 18px 17px;border-radius:20px 20px 20px 6px;background:#262C76;max-width:520px}
+.fala figcaption{font-size:14.5px;color:var(--mudo)}
+.fala blockquote{margin-top:5px;font-size:18px;line-height:1.42}
+.linha{position:relative;display:grid;gap:44px;margin-top:38px}
+.linha>li{position:relative}
+.linha>li:not(:last-child)::before{content:"";position:absolute;left:30px;top:40px;bottom:-44px;border-left:2px dotted rgba(188,196,232,.45)}
+.quem{position:relative;display:grid;grid-template-columns:62px 1fr;column-gap:12px;align-items:center}
+.quem img{width:84px;height:84px;max-width:none;margin:-11px}
+.quem h3{font-size:27px}
+.quem p{font-size:16px;line-height:1.3;color:var(--mudo);margin-top:2px}
+.peca{position:relative;margin-top:14px;max-width:440px;border-radius:18px;overflow:hidden;color:var(--tinta);background:var(--papel)}
+.linha .miudo{position:relative;margin-top:12px;padding:0;max-width:440px;background:var(--noite)}
+.anuncio .conta{display:flex;align-items:center;gap:10px;padding:11px 14px;font-size:15px;line-height:1.2}
+.anuncio .conta i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font:700 17px/1 BC,BCf,sans-serif;color:#fff;background:#D93F63}
+.anuncio .conta span{display:block;font-size:13.5px;color:#5A5D7C}
+.anuncio img{width:100%}
+.anuncio .texto{padding:14px 16px 4px;font-size:16.5px;line-height:1.42}
+.anuncio .texto b{display:block;margin-bottom:5px;font-size:18px;line-height:1.3}
+.anuncio .acao{display:block;margin:12px 16px 16px;padding:11px;border-radius:10px;font-weight:600;font-size:16px;text-align:center;color:#1E2350;background:#DDE2F8}
+.chat{display:grid;gap:9px;padding:18px 16px 19px;background:#E3E8FB}
+.chat p{width:fit-content;max-width:88%;padding:9px 14px 11px;border-radius:17px 17px 17px 5px;font-size:16.5px;line-height:1.38;background:#fff}
+.chat .sai{justify-self:end;border-radius:17px 17px 5px 17px;color:#fff;background:#3540B4}
+.chat .se{max-width:none;width:auto;padding:9px 0 0;border-radius:0;font-size:14.5px;color:#4B4F72;background:none}
+.fecho{margin-top:40px;padding-top:24px;border-top:1px solid var(--fio)}
+.fecho p{font-size:19px;line-height:1.4;max-width:34ch;text-wrap:balance}
+.fecho .botao{max-width:340px;margin-top:18px}
+
+/* telas do sistema */
+.tela{border-radius:18px;overflow:hidden;border:1px solid rgba(147,160,235,.34);background:#0B0E2E}
+.tela img{width:100%}
+figure .miudo{margin-top:10px}
+.memoria{background:var(--parede)}
+.memoria figure{max-width:350px;margin:30px auto 0}
+.memoria .tela{aspect-ratio:760/1010}
+.memoria p+p{margin-top:12px}
+.painel{background:var(--fundo)}
+.telas{position:relative;margin-top:28px}
+.telas .grande{margin:0 calc(var(--lado)*-1);border-radius:0;border-width:1px 0}
+.telas .pe{max-width:330px;margin:-54px auto 0;position:relative;box-shadow:0 18px 50px 6px rgba(3,5,18,.8)}
+.mundo{margin-top:52px}
+.mundo h3{font-size:32px}
+.mundo .abre{margin-top:8px}
+.mundo figure{margin:20px calc(var(--lado)*-1) 0}
+.mundo .tela{border-radius:0;border-width:1px 0}
+.mundo .miudo{padding:0 var(--lado)}
+
+/* áreas */
+.areas{margin-top:22px;border-top:1px solid var(--fio)}
+.areas details{border-bottom:1px solid var(--fio)}
+summary{list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.areas summary{display:grid;grid-template-columns:72px 1fr 20px;column-gap:13px;align-items:center;padding:13px 0}
+.areas img{width:84px;height:84px;max-width:none;margin:-3px -6px;grid-row:span 2}
+.areas h3{font-size:27px;align-self:end}
+.areas .que{grid-column:2;align-self:start;margin-top:5px;font-size:15.5px;line-height:1.36;color:var(--mudo)}
+.mais{position:relative;width:18px;height:18px}
+.areas .mais{grid-area:1/3/span 2}
+.mais::before,.mais::after{content:"";position:absolute;left:0;top:8px;width:18px;height:2.5px;border-radius:2px;background:var(--claro);transition:transform .16s}
+.mais::after{transform:rotate(90deg)}
+[open]>summary .mais::after{transform:none}
+.areas ul{display:flex;flex-wrap:wrap;gap:7px;padding:2px 0 19px 85px}
+.areas li{padding:5px 11px;border-radius:8px;font-size:15px;line-height:1.3;background:rgba(188,196,232,.13)}
+
+/* vídeo */
+.assista{background:var(--fundo)}
+.assista .quadro{margin:28px auto 0;max-width:380px;aspect-ratio:9/16;border-radius:18px;overflow:hidden;border:1px solid rgba(147,160,235,.34);background:#0B0E2E}
+.assista video{width:100%;height:100%;object-fit:cover}
+.assista .falta{display:grid;place-items:center;height:100%;padding:24px;text-align:center;color:var(--mudo)}
+
+/* o recibo do exemplo */
+.recibo{margin-top:40px;padding:20px 20px 18px;border-radius:18px;max-width:440px;color:var(--tinta);background:var(--papel)}
+.recibo h3{font-size:27px}
+.recibo dl{display:grid;grid-template-columns:1fr auto;gap:0 18px;margin-top:10px;font-size:16.5px;line-height:1.35}
+.recibo dt,.recibo dd{padding:9px 0;border-top:1px dashed rgba(20,18,43,.28)}
+.recibo dd{font-weight:600;text-align:right}
+.recibo p{padding-top:10px;border-top:1px dashed rgba(20,18,43,.28);font-size:15px;line-height:1.42;color:#4B4F72}
+
+/* chat sozinho x com o Órbita */
+.lado{display:grid;gap:14px;margin-top:28px}
+.lado>div{border-top:1px solid var(--fio);padding-top:16px}
+.lado h3{font-size:25px}
+.lado .par{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:9px;font-size:16px;line-height:1.38}
+.lado .par p{color:var(--mudo)}
+.lado .par p+p{color:var(--claro)}
+.lado b{display:block;font-size:14.5px;margin-bottom:3px;color:var(--mudo)}
+.lado p+p b{color:var(--ouro)}
+
+/* para quem */
+.quemserve{background:var(--fundo)}
+.serve{display:grid;gap:30px;margin-top:26px}
+.serve h3{font-size:27px;margin-bottom:6px}
+.serve li{position:relative;padding:11px 0 12px 30px;border-bottom:1px solid var(--fio);line-height:1.42}
+.serve li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:14px;border:solid var(--claro);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.serve .nao li::before{left:2px;top:22px;width:14px;height:0;border-width:0 0 3px;border-color:var(--mudo);transform:none}
+
+/* passos */
+.passos{background:var(--parede)}
+.passos ol{display:grid;gap:0;margin-top:22px;counter-reset:p}
+.passos li{display:grid;grid-template-columns:46px 1fr;align-items:baseline;padding:17px 0;border-top:1px solid var(--fio);font-size:18px;line-height:1.42;counter-increment:p}
+.passos li::before{content:counter(p);font:700 38px/1 BC,BCf,sans-serif;color:var(--mudo)}
+
+/* compra */
+.compra .grade{display:grid;gap:26px;margin-top:26px}
+.vem li{position:relative;padding:13px 0 14px 34px;border-bottom:1px solid var(--fio);line-height:1.42}
+.vem li:first-child{border-top:1px solid var(--fio)}
+.vem li::before{content:"";position:absolute;left:5px;top:17px;width:8px;height:14px;border:solid var(--claro);border-width:0 3px 3px 0;transform:rotate(42deg)}
+.vem span{display:block;font-size:15.5px;color:var(--mudo)}
+.caixa{padding:26px 24px 24px;border-radius:22px;color:var(--tinta);background:linear-gradient(165deg,#FFD98F,#FFC154 55%,#F7AE3A)}
+.caixa .antes{margin-bottom:10px;font-size:26px;color:#5B4312}
+.caixa .d{font-size:min(104px,20.5vw);line-height:.86;white-space:nowrap}
+.caixa .vez{margin-top:8px;font-size:21px;font-weight:600;line-height:1.3}
+.caixa .ano{margin-top:4px;line-height:1.42}
+.caixa .botao{margin:20px 0 13px;color:#FFD07A;background:var(--tinta)}
+.caixa .botao:hover{background:#2A2650}
+.caixa .garante{font-size:15.5px;line-height:1.42}
+.caixa .precisa{margin-top:12px;padding-top:12px;border-top:1px solid rgba(20,18,43,.25);font-size:15.5px;line-height:1.42}
+.caixa .aviso{margin-top:12px;padding:10px 13px;border-radius:10px;font-size:15px;line-height:1.4;background:rgba(255,255,255,.55)}
+.caixa :focus-visible{outline-color:var(--tinta)}
+
+.duvidas{padding-top:20px}
+.duvidas .lista{margin-top:16px;border-top:1px solid var(--fio)}
+.duvidas details{border-bottom:1px solid var(--fio)}
+.duvidas summary{display:grid;grid-template-columns:1fr 20px;gap:14px;align-items:center;padding:17px 0;font-weight:600;font-size:18px;line-height:1.3}
+.duvidas details p{padding:0 34px 19px 0;color:var(--mudo);max-width:64ch}
+footer{padding:26px var(--lado) 124px;font-size:15px;color:var(--mudo);border-top:1px solid var(--fio)}
+footer .largo{display:flex;flex-wrap:wrap;gap:4px 26px;align-items:center}
+footer a{padding:10px 0}
+footer p{width:100%;max-width:70ch}
+
+.barra{position:fixed;left:0;right:0;bottom:0;z-index:9;display:flex;align-items:center;gap:16px;padding:10px var(--lado) max(12px,env(safe-area-inset-bottom));background:var(--noite);border-top:1px solid var(--fio);transform:translateY(110%);visibility:hidden;transition:transform .22s,visibility 0s .22s}
+.barra.ver{transform:none;visibility:visible;transition:transform .22s}
+.barra p{font-size:14px;line-height:1.15;white-space:nowrap;color:var(--mudo)}
+.barra p .d{display:block;font-size:28px;color:var(--ouro)}
+.barra .antes{font-size:14px}
+.barra .botao{font-size:23px;padding:11px 12px 13px}
+
+@media (min-width:600px){:root{--doca:240px;--lado:32px}h1{font-size:min(8.8vw,7svh)}.diz p{font-size:24px;max-width:54ch}.preco{font-size:21px}.preco .d{font-size:58px}.preco small{font-size:19px}.seguro{font-size:18px}.telas .pe{max-width:360px}}
+@media (min-width:760px) and (min-aspect-ratio:1/1){
+ :root{--lado:5vw}
+ body{font-size:clamp(17px,1.15vw,24px)}
+ .sala{display:block;min-height:max(100vh,560px);min-height:max(100svh,560px);overflow:hidden;background:var(--noite)}
+ .vista{inset:0 0 0 auto;width:min(72vw,132vh);width:min(72vw,132svh);-webkit-mask:linear-gradient(90deg,transparent,#000 46%);mask:linear-gradient(90deg,transparent,#000 46%)}
+ .vista img,.vista video{object-position:50% 78%}
+ .vista::after{display:none}
+ .teto{height:min(84px,11svh)}
+ .logo{font-size:max(28px,1.9vw)}
+ .teto a:last-child{font-size:max(20px,1.3vw)}
+ .diz{padding:min(8svh,88px) var(--lado) 0}
+ h1{font-size:min(4.55vw,9.6svh)}
+ .diz p{max-width:34ch;margin-top:min(2.6svh,34px);font-size:clamp(17px,1.5vw,42px);line-height:1.42}
+ .doca{position:relative;width:min(34vw,980px);margin:min(3.6svh,52px) 0 0 var(--lado);padding:0 0 26px;background:none}
+ .preco{font-size:clamp(17px,1.5vw,42px)}
+ .preco .d{font-size:min(5vw,9.4svh)}
+ .preco small{font-size:clamp(15px,1.2vw,33px)}
+ .doca .botao{font-size:clamp(23px,2.1vw,58px);padding:.5em 1em .58em;margin:min(2.4svh,32px) 0 min(1.8svh,22px)}
+ .seguro{text-align:left;font-size:clamp(14.5px,1.15vw,32px)}
+ .pausa{right:24px;bottom:24px}
+ section{padding-top:clamp(92px,8vw,170px);padding-bottom:clamp(92px,8vw,170px)}
+ .largo{max-width:min(1440px,90vw)}
+ h2{font-size:clamp(46px,4.6vw,104px)}
+ .miudo,figure .miudo{font-size:max(15px,.86em)}
+ .pedido .largo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);column-gap:7%;align-items:start}
+ .pedido .cola{position:sticky;top:clamp(28px,7svh,90px)}
+ .linha{margin-top:6px}
+ .peca,.linha .miudo{max-width:none;margin-left:74px}
+ .fala blockquote{font-size:1.08em}
+ .fecho{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:30px;margin-top:64px}
+ .fecho p{font-size:1.35em;max-width:44ch}
+ .fecho .botao{width:auto;min-width:300px;margin:0;flex:none}
+ .memoria .largo{display:grid;grid-template-columns:1fr minmax(320px,37%);column-gap:8%;align-items:center}
+ .memoria figure{margin:0;max-width:none}
+ .painel .topo{display:grid;grid-template-columns:1fr 1fr;column-gap:7%;align-items:end}
+ .painel .topo .abre{margin:0}
+ .telas{margin-top:44px;padding-bottom:4vw}
+ .telas .grande{margin:0;width:84%;border-radius:20px;border-width:1px}
+ .telas .pe{position:absolute;right:0;bottom:0;width:25%;max-width:none;margin:0}
+ .mundo{display:grid;grid-template-columns:.8fr 1.6fr;column-gap:6%;align-items:center;margin-top:84px}
+ .mundo h3{font-size:clamp(34px,3vw,64px)}
+ .mundo figure{margin:0}
+ .mundo .tela{border-radius:20px;border-width:1px}
+ .mundo .miudo{padding:0}
+ .pedido .largo+.largo{display:block}
+ .recibo{max-width:none;margin-top:64px;padding:30px 34px 26px;display:grid;grid-template-columns:.7fr 1.6fr;column-gap:6%;align-items:start}
+ .recibo dl{margin-top:0;font-size:1em}
+ .recibo dt:first-of-type,.recibo dd:first-of-type{border-top:0;padding-top:4px}
+ .recibo p{grid-column:2;font-size:max(15px,.86em)}
+ .assista .largo{display:grid;grid-template-columns:1fr minmax(300px,30%);column-gap:8%;align-items:center}
+ .assista .quadro{margin:0;width:100%}
+ .lado{margin-top:40px;gap:0}
+ .lado>div{display:grid;grid-template-columns:.62fr 2fr;column-gap:4%;padding:20px 0 22px}
+ .lado .par{margin-top:0;font-size:1em;gap:6%}
+ .serve{grid-template-columns:1fr 1fr;gap:7%;margin-top:40px}
+ .areas{display:grid;grid-template-columns:1fr 1fr;column-gap:6%;align-items:start}
+ .passos ol{grid-template-columns:repeat(4,1fr);column-gap:3.2%;margin-top:40px}
+ .passos li{display:block;padding:20px 0 0;font-size:1em}
+ .passos li::before{display:block;margin-bottom:12px;font-size:clamp(46px,3.6vw,76px)}
+ .compra .grade{grid-template-columns:1.15fr 1fr;column-gap:7%;align-items:start;margin-top:40px}
+ .caixa{padding:38px 38px 34px}
+ .caixa .d{font-size:clamp(58px,8.2vw,150px)}
+ .caixa .antes{font-size:clamp(24px,2.1vw,40px)}
+ .duvidas .largo{display:grid;grid-template-columns:.62fr 1fr;gap:7%}
+ .duvidas .lista{margin-top:0}
+ .duvidas summary{font-size:1.06em}
+ footer{padding-bottom:40px}
+ .barra{display:none}
+}
+/* telas 2K e 4K: a página cresce junto, sem deixar a letra miúda */
+@media (min-width:1900px) and (min-aspect-ratio:1/1){section,footer{zoom:1.32}body{font-size:18px}section{padding-top:120px;padding-bottom:120px}.largo{max-width:1296px}h2{font-size:68px}.mundo h3{font-size:44px}.passos li::before{font-size:54px}.caixa .d{font-size:126px}.caixa .antes{font-size:32px}}
+@media (min-width:2400px) and (min-aspect-ratio:1/1){section,footer{zoom:1.72}}
+@media (min-width:3400px) and (min-aspect-ratio:1/1){section,footer{zoom:2.5}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="topo">
+<div class="sala" id="sala">
+  <div class="vista" id="vista">
+    <picture>
+      <source media="(min-width:760px) and (min-aspect-ratio:1/1)" type="image/webp" srcset="/pt/filme/sala-d-1.webp">
+      <img src="/pt/filme/sala-m-1.webp" width="1080" height="1920" fetchpriority="high" alt="Uma mesa de trabalho de madrugada. Sobre o computador giram os agentes do Órbita, como planetas coloridos.">
+    </picture>
+  </div>
+  <div class="teto"><a class="logo" href="#topo"><i></i>Órbita</a><a href="#comprar">Preço</a></div>
+  <div class="diz">
+    <h1><span>Pediu o preço e sumiu? </span><span>Tem um agente para isso.</span></h1>
+    <p>São 47 agentes de IA que escrevem o anúncio, a resposta no direct e a mensagem para quem sumiu. Eles trabalham dentro do Claude ou do ChatGPT.</p>
+  </div>
+  <button class="pausa" id="pausa" type="button" aria-pressed="false" aria-label="Pausar a animação" hidden><i></i></button>
+  <div class="doca">
+    <p class="preco"><span class="d">R$ 159,90</span><span>uma vez</span><small>1 ano de acesso aos 47 agentes</small></p>
+    <a class="botao js-ver" href="#comprar">Quero minha equipe</a>
+    <p class="seguro">Funciona no Claude grátis, com 7 dias de garantia</p>
+  </div>
+</div>
+
+<section class="pedido" id="exemplo"><div class="largo">
+  <div class="cola">
+    <h2>Um pedido, três trabalhos prontos</h2>
+    <p class="abre">A Doce Campinas é uma confeitaria inventada para este exemplo. As respostas são as que o Órbita entregou em 31 de dezembro de 2026.</p>
+    <figure class="fala"><figcaption>O pedido, resumido</figcaption><blockquote>Vendo kit festa por R$ 290: bolo de 2 kg, 100 docinhos e 50 salgados. Quero encher a agenda de janeiro com R$ 10 por dia no Instagram. Escreva o anúncio, a resposta para quem pergunta o preço e a mensagem para quem pediu orçamento e sumiu.</blockquote></figure>
+  </div>
+  <ol class="linha">
+    <li>
+      <div class="quem"><img src="/pt/filme/p-c-1.webp" width="200" height="200" loading="lazy" alt=""><div><h3>Fábrica de criativos</h3><p>escreveu o anúncio</p></div></div>
+      <div class="peca anuncio">
+        <div class="conta"><i>DC</i><div><b>Doce Campinas</b><span>Patrocinado</span></div></div>
+        <img src="/pt/filme/festa-1.webp" width="1080" height="960" loading="lazy" alt="Mesa de festa com bolo de chocolate e morango, docinhos e coxinhas">
+        <p class="texto"><b>Vai ter festa em janeiro? A mesa já está resolvida.</b>Bolo de 2 kg, 100 docinhos e 50 salgados por R$ 290. Você retira ou recebe em casa, em Campinas. É só encomendar com 3 dias.</p>
+        <span class="acao">Enviar mensagem</span>
+      </div>
+      <p class="miudo">E como subir: Campinas e até 10 km, R$ 10 por dia durante 7 dias, R$ 70 no total. O Órbita escreve o texto e o plano; a foto é a sua.</p>
+    </li>
+    <li>
+      <div class="quem"><img src="/pt/filme/p-v-1.webp" width="200" height="200" loading="lazy" alt=""><div><h3>Closer de direct</h3><p>respondeu quem pergunta o preço</p></div></div>
+      <div class="peca chat">
+        <p><span class="so-leitor">Cliente: </span>Oi, quanto custa o kit festa?</p>
+        <p class="sai"><span class="so-leitor">Resposta: </span>Oi! O kit sai por R$ 290: bolo de 2 kg, 100 docinhos e 50 salgados. Dá para retirar ou receber em casa, aqui em Campinas. Para que dia é a festa?</p>
+        <p class="se">Se a pessoa disser “vou pensar”:</p>
+        <p class="sai"><span class="so-leitor">Resposta: </span>Claro! Só para você se programar: a encomenda fecha 3 dias antes da festa. Quer que eu veja se a sua data está livre?</p>
+      </div>
+    </li>
+    <li>
+      <div class="quem"><img src="/pt/filme/p-v-1.webp" width="200" height="200" loading="lazy" alt=""><div><h3>Recuperador de vendas</h3><p>chamou quem pediu orçamento e sumiu</p></div></div>
+      <div class="peca chat">
+        <p class="sai"><span class="so-leitor">Resposta: </span>Oi, Carla! Sua festa é no sábado, dia 16, certo? A encomenda do kit fecha na quarta, dia 13, porque preparamos com 3 dias. Quer que eu guarde a sua data?</p>
+      </div>
+      <p class="miudo">Nome e datas de exemplo. O prazo de 3 dias é o que a confeitaria informou.</p>
+    </li>
+  </ol>
+</div><div class="largo">
+  <div class="recibo">
+    <h3>O recibo deste pedido</h3>
+    <dl>
+      <dt>Pedido escrito pela confeitaria</dt><dd>1</dd>
+      <dt>Agentes que trabalharam</dt><dd>3</dd>
+      <dt>Peças prontas para revisar</dt><dd>3</dd>
+      <dt>Cobrança extra do Órbita pelo pedido</dt><dd>R$ 0</dd>
+    </dl>
+    <p>Os agentes usam o Claude ou o ChatGPT que você já tem. O limite de mensagens do seu plano continua valendo.</p>
+  </div>
+  <div class="fecho"><p>Você lê, ajusta e envia. O Órbita não publica nem gasta por conta própria.</p><a class="botao js-ver" href="#comprar">Quero minha equipe</a></div>
+</div></section>
+
+<section class="memoria" id="memoria"><div class="largo">
+  <div>
+    <h2>Explique o negócio uma vez</h2>
+    <p class="abre">Preço, público, cidade, jeito de falar e as regras da casa ficam guardados no Órbita. Os 47 agentes leem tudo antes de cada pedido.</p>
+    <p class="abre">Mudou o preço? Diga na conversa ou corrija no painel. O próximo pedido já sai com o valor novo.</p>
+  </div>
+  <figure><div class="tela"><img src="/pt/filme/negocio-1.webp" width="760" height="1724" loading="lazy" alt="Tela Meu negócio, com o que a empresa vende, o preço, o público, a cidade, o jeito de falar e as regras"></div><figcaption class="miudo">Tela real do Órbita, com o negócio do exemplo.</figcaption></figure>
+</div></section>
+
+<section class="painel" id="painel"><div class="largo">
+  <div class="topo">
+    <h2>Veja quem fez cada parte</h2>
+    <p class="abre">No painel, cada pedido vira uma missão. Ficam lá os agentes que trabalharam, a nota de cada entrega e a lição para a próxima. O texto final tem botão de copiar.</p>
+  </div>
+  <figure class="telas">
+    <div class="tela grande"><picture><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="/pt/filme/orbita-tela-d-1.webp" width="1530" height="1083"><img src="/pt/filme/orbita-tela-m-1.webp" width="1155" height="915" loading="lazy" alt="Os 47 agentes como planetas em volta de um buraco negro, dentro do painel"></picture></div>
+    <div class="tela pe"><img src="/pt/filme/missao-1.webp" width="760" height="1724" loading="lazy" alt="A missão da confeitaria no painel: três agentes, com nota e lição de cada um"></div>
+  </figure>
+  <div class="mundo">
+    <div><h3>O mundo dos seus anúncios</h3><p class="abre">Com uma conta na Windsor.ai, o globo mostra cliques, gasto e compras por país.</p></div>
+    <figure><div class="tela"><picture><source media="(min-width:760px) and (min-aspect-ratio:1/1)" srcset="/pt/filme/mundo-d-1.webp" width="1530" height="804"><img src="/pt/filme/mundo-m-1.webp" width="804" height="804" loading="lazy" alt="Globo com os cliques de cada país"></picture></div><figcaption class="miudo">Telas reais do Órbita, com dados de exemplo.</figcaption></figure>
+  </div>
+</div></section>
+
+<section id="equipe"><div class="largo">
+  <h2>Os 47, por área</h2>
+  <p class="abre">Toque numa área e veja quem trabalha nela.</p>
+  <div class="areas">
+    <details><summary><img src="/pt/filme/p-v-1.webp" width="200" height="200" loading="lazy" alt=""><h3>7 de vendas</h3><span class="que">Procuram por que o pagamento não fecha e escrevem para quem não comprou.</span><i class="mais"></i></summary><ul><li>Analista de checkout e oferta</li><li>Recuperador de vendas</li><li>Closer de direct</li><li>Mensageiro</li><li>Ouvidoria</li><li>Analista de vendas</li><li>Vendas</li></ul></details>
+    <details><summary><img src="/pt/filme/p-m-1.webp" width="200" height="200" loading="lazy" alt=""><h3>12 de marketing</h3><span class="que">Estudam o seu público e dizem qual anúncio pausar ou aumentar.</span><i class="mais"></i></summary><ul><li>Gestor de tráfego</li><li>Marketing</li><li>Analista de nicho e público</li><li>Pesquisa de mercado</li><li>Espião de vídeos virais</li><li>Viralizador</li><li>Calendário de conteúdo</li><li>Social media</li><li>Influenciador digital</li><li>Branding</li><li>Trackeamento</li><li>Diretor de crescimento</li></ul></details>
+    <details><summary><img src="/pt/filme/p-c-1.webp" width="200" height="200" loading="lazy" alt=""><h3>7 de criação</h3><span class="que">Escrevem textos, roteiros e variações de anúncio, e definem o design.</span><i class="mais"></i></summary><ul><li>Fábrica de criativos</li><li>Roteirista</li><li>Redator</li><li>Designer geral</li><li>Designer web</li><li>Arquiteto 3D</li><li>Revisor</li></ul></details>
+    <details><summary><img src="/pt/filme/p-t-1.webp" width="200" height="200" loading="lazy" alt=""><h3>7 de tecnologia</h3><span class="que">Montam a estrutura da sua página e automatizam o que se repete.</span><i class="mais"></i></summary><ul><li>Arquiteto de sites</li><li>Arquiteto de web</li><li>Dev</li><li>Engenheiro de software</li><li>Automatizador</li><li>Segurança</li><li>Mestre de skills</li></ul></details>
+    <details><summary><img src="/pt/filme/p-g-1.webp" width="200" height="200" loading="lazy" alt=""><h3>10 de gestão</h3><span class="que">Organizam prioridades, tarefas, prazos e a sua agenda.</span><i class="mais"></i></summary><ul><li>Gestor geral</li><li>Gestor</li><li>Gerente de projetos</li><li>Gerenciador de tarefas</li><li>Gestão de equipe</li><li>Analista de pessoal</li><li>Funcionário pessoal</li><li>Business</li><li>Conselheiro</li><li>Oráculo, a memória da rede</li></ul></details>
+    <details><summary><img src="/pt/filme/p-f-1.webp" width="200" height="200" loading="lazy" alt=""><h3>4 de finanças e jurídico</h3><span class="que">Revisam números, caixa, impostos e contratos. Não substituem um contador nem um advogado.</span><i class="mais"></i></summary><ul><li>Contador</li><li>Tesoureiro</li><li>Auditor</li><li>Advogado</li></ul></details>
+  
+  </div>
+</div></section>
+
+<section class="diferenca" id="diferenca"><div class="largo">
+  <h2>O que muda em relação ao chat sozinho</h2>
+  <p class="abre">O Claude e o ChatGPT já escrevem bem. O Órbita põe um método de vendas e a memória do seu negócio dentro deles.</p>
+  <div class="lado">
+    <div><h3>Seu negócio</h3><div class="par"><p><b>Chat sozinho</b>Você explica de novo quando abre uma conversa ou recorre às instruções do próprio chat.</p><p><b>Com o Órbita</b>Preço, público, cidade e regras ficam guardados. Os 47 agentes leem antes de cada pedido.</p></div></div>
+    <div><h3>Quem faz</h3><div class="par"><p><b>Chat sozinho</b>Um assistente geral, com o pedido que você souber escrever.</p><p><b>Com o Órbita</b>Um agente por tarefa: anúncio, direct, recuperação, oferta, página, caixa.</p></div></div>
+    <div><h3>O que fica</h3><div class="par"><p><b>Chat sozinho</b>Respostas espalhadas em várias conversas.</p><p><b>Com o Órbita</b>Cada pedido vira uma missão no painel, com quem fez, a nota e a lição para a próxima.</p></div></div>
+    <div><h3>Trabalho que se repete</h3><div class="par"><p><b>Chat sozinho</b>Você lembra e pede outra vez.</p><p><b>Com o Órbita</b>Você salva uma vez. No dia certo, o pedido já espera no painel para você mandar fazer.</p></div></div>
+  </div>
+</div></section>
+
+<section class="quemserve" id="para-quem"><div class="largo">
+  <h2>Para quem é, e para quem não é</h2>
+  <div class="serve">
+    <div><h3>É para você se</h3><ul>
+      <li>Você vende um produto, um serviço ou um curso e cuida da própria divulgação.</li>
+      <li>Você já perde venda por demorar a responder ou por não chamar quem sumiu.</li>
+      <li>Você quer ler e aprovar tudo antes de sair com o seu nome.</li>
+    </ul></div>
+    <div class="nao"><h3>Não é para você se</h3><ul>
+      <li>Você procura um robô que atende no WhatsApp sem ninguém por perto.</li>
+      <li>Você espera venda garantida. A venda depende da sua oferta e do seu público.</li>
+      <li>Você não tem um computador para fazer a ligação da primeira vez.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="passos" id="passos"><div class="largo">
+  <h2>Do pagamento ao primeiro pedido</h2>
+  <ol>
+    <li>Compre com um e-mail que você usa. O acesso fica ligado a ele.</li>
+    <li>Entre no aplicativo com esse e-mail e copie o link do Órbita.</li>
+    <li>No Claude, abra Configurações, depois Conectores, e cole o link em “Adicionar conector personalizado”.</li>
+    <li>Conte o que você vende e peça a primeira entrega.</li>
+  </ol>
+</div></section>
+
+<section class="compra" id="comprar"><div class="largo">
+  <h2>Tudo por R$ 159,90, uma vez</h2>
+  <div class="grade">
+    <ul class="vem">
+      <li>Os 47 agentes<span>No Claude, no ChatGPT e no aplicativo.</span></li>
+      <li>Memória do negócio<span>Você explica uma vez e corrige quando precisar.</span></li>
+      <li>Painel com missões, notas e lições<span>Em português, espanhol e inglês.</span></li>
+      <li>O Mundo<span>Seus anúncios por país, com uma conta na Windsor.ai.</span></li>
+      <li>Kit Premium<span>8 prompts para criar produtos e páginas, sites onde oferecer seus serviços e 3 roteiros de conversa com o cliente.</span></li>
+    </ul>
+    <div class="caixa">
+            <p class="d">R$ 159,90</p>
+      <p class="vez">Pagamento único</p>
+      <p class="ano">1 ano de acesso. Depois desse prazo, nada é cobrado sozinho.</p>
+      <a class="botao" id="comprar-botao" href="https://pay.hotmart.com/L109324773V">Quero minha equipe</a>
+      <p class="garante">Compra pela Hotmart. Você tem 7 dias para pedir o dinheiro de volta.</p>
+      <p class="precisa"><b>Você vai precisar de:</b> uma conta no Claude (a grátis serve) ou o ChatGPT Plus, e um computador para ligar o Órbita uma vez.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="duvidas"><div class="largo">
+  <h2>Antes de comprar</h2>
+  <div class="lista">
+    <details><summary>Preciso pagar o Claude ou o ChatGPT?<i class="mais"></i></summary><p>O Claude grátis aceita um conector próprio, e ele pode ser o Órbita; o limite de mensagens é menor. No ChatGPT, os conectores próprios começam no plano Plus, pelo navegador do computador.</p></details>
+    <details><summary>Preciso saber programar?<i class="mais"></i></summary><p>Não. Você cola um link uma vez e depois escreve os pedidos como falaria com uma pessoa.</p></details>
+    <details><summary>O Órbita responde meus clientes ou publica anúncios?<i class="mais"></i></summary><p>Ele escreve a resposta e o anúncio. Enviar, publicar e gastar ficam com você.</p></details>
+    <details><summary>Serve para o meu negócio?<i class="mais"></i></summary><p>Serve para quem vende um produto, serviço ou curso e cuida da própria divulgação. Se você procura um robô que atende no WhatsApp sem você por perto, o Órbita não faz isso.</p></details>
+    <details><summary>Vocês garantem vendas?<i class="mais"></i></summary><p>Não. O Órbita prepara o trabalho. A venda depende da sua oferta, do seu preço e do seu público.</p></details>
+    <details><summary>O que acontece depois de 1 ano?<i class="mais"></i></summary><p>O acesso termina e nada é cobrado. Se quiser continuar, você compra mais um ano.</p></details>
+    <details><summary>Qual é a pegadinha?<i class="mais"></i></summary><p>Três coisas que é melhor saber antes: a ligação da primeira vez é feita no computador, o Claude grátis tem limite de mensagens menor, e os agentes escrevem, mas quem revisa e envia é você.</p></details>
+    <details><summary>E se eu travar na hora de ligar?<i class="mais"></i></summary><p>Escreva para o e-mail no fim desta página e mande uma foto da tela em que parou.</p></details>
+    <details><summary>E se eu não gostar?<i class="mais"></i></summary><p>Peça o reembolso pela Hotmart nos primeiros 7 dias.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="largo"><a href="mailto:ulissesalan1010@gmail.com">ulissesalan1010@gmail.com</a><a href="/privacidade">Política de privacidade</a><p>O Órbita é um sistema independente. Claude é marca da Anthropic e ChatGPT é marca da OpenAI.</p></div></footer>
+
+<aside class="barra" id="barra" aria-label="Compra"><p><span class="d">R$ 159,90</span>uma vez</p><a class="botao js-ver" href="#comprar">Quero minha equipe</a></aside>
+
+<script>
+(function(){
+'use strict';
+var $=function(s){return document.querySelector(s)},$$=function(s){return [].slice.call(document.querySelectorAll(s))};
+/* medição da Meta e origem da visita até o checkout */
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1701165561381774');fbq('track','PageView');fbq('track','ViewContent',{content_name:'Sistema Órbita 1 ano',currency:'BRL',value:159.90});
+(function(){
+  var b=$('#comprar-botao'),q=new URLSearchParams(location.search),u=new URL(b.href);
+  q.forEach(function(v,k){if(/^(utm_|src$|sck$|fbclid$)/.test(k))u.searchParams.set(k,v)});
+  if(!q.get('sck')&&q.get('utm_content'))u.searchParams.set('sck',[q.get('utm_source'),q.get('utm_campaign'),q.get('utm_content')].filter(Boolean).join('_'));
+  b.href=u.toString();
+  b.addEventListener('click',function(){fbq('track','InitiateCheckout',{value:159.90,currency:'BRL',content_name:'Sistema Órbita 1 ano'})});
+  $$('.js-ver').forEach(function(x){x.addEventListener('click',function(){fbq('trackCustom','VerPreco',{origem:x.closest('.barra')?'barra':x.closest('.fecho')?'exemplo':'abertura'})})});
+})();
+
+/* barra de compra no celular: some na abertura e no preço */
+var naSala=true,vis={sala:true};
+function barra(){$('#barra').classList.toggle('ver',!vis.sala&&!vis.comprar)}
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(l){l.forEach(function(x){vis[x.target.id]=x.isIntersecting});barra();if(naSala!==vis.sala){naSala=vis.sala;anima()}});
+  [$('#sala'),$('#comprar')].forEach(function(e){io.observe(e)});
+}
+/* a órbita se move: carrega depois da página, para fora da vista e com o botão */
+var vista=$('#vista'),pausa=$('#pausa'),rede=navigator.connection||{},larga=matchMedia('(min-width:760px) and (min-aspect-ratio:1/1)'),orb=null,quieta=false;
+function anima(){if(!orb)return;if(quieta||!naSala)orb.pause();else{var r=orb.play();if(r)r.catch(function(){})}}
+function carga(){
+  if(orb)orb.remove();vista.classList.remove('viva');
+  orb=document.createElement('video');orb.muted=orb.defaultMuted=true;orb.loop=true;orb.playsInline=true;
+  orb.setAttribute('playsinline','');orb.setAttribute('aria-hidden','true');orb.tabIndex=-1;orb.disablePictureInPicture=true;
+  orb.addEventListener('playing',function(){vista.classList.add('viva');pausa.hidden=false},{once:true});
+  orb.src='/pt/filme/orbita-'+(larga.matches?'d':'m')+'-1.mp4';vista.appendChild(orb);anima();
+}
+pausa.onclick=function(){quieta=!quieta;pausa.setAttribute('aria-pressed',quieta);anima()};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&!rede.saveData&&!/2g/.test(rede.effectiveType||'')){
+  if(document.readyState==='complete')setTimeout(carga,300);else addEventListener('load',function(){setTimeout(carga,300)});
+  larga.addEventListener('change',carga);
+}
+})();
+</script>
+</body>
+</html>
